@@ -1,0 +1,19 @@
+# ESP-IDF 构建产物与生成文件
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# 本地虚拟环境 / Python
+.venv*/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# 二进制与固件镜像（不提交；用源码重新构建）
+*.bin
+*.elf
+*.map
+*.a

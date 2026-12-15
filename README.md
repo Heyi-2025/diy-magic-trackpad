@@ -1,0 +1,76 @@
+# DIY 妙控板 · 用 ESP32-S3 复刻 Apple Magic Trackpad 2
+
+> 用一块 ESP32-S3 通过原生 USB 模拟 Magic Trackpad 2（`05AC:0265`），让 macOS 内置驱动直接接管，输出真实的指针移动、滚动、点击与多指手势——电脑端无需安装任何驱动。
+
+**当前进度：立项完成，正在验证 V0.1 基础 USB HID** 🚧
+
+## 这个项目在做什么
+
+Apple 的妙控板插到 Mac 上之所以"免驱"就能用多指手势，是因为 macOS 自带 `AppleMultitouchTrackpadHIDEventDriver`，它会按 USB VID/PID 与 HID 报告描述符匹配设备。项目的思路是：
+
+1. 用 ESP32-S3-N16R8 的原生 USB（OTG）口，模拟成 `VID 0x05AC / PID 0x0265` 的 Magic Trackpad 2；
+2. 按 macOS 原生驱动的协议发送触摸帧、鼠标位移、滚动与点击报告；
+3. 最终接入真实触控传感器（拆机 A1466 触控板）作为输入源，做成一块有线 USB-C、免驱、支持原生手势的 DIY 妙控板。
+
+## 进度
+
+| 阶段 | 内容 | 状态 |
+|---|---|---|
+| V0.1 基础通信 | ESP32-S3 原生 USB HID：按键 + 光标移动 | 🚧 验证中 |
+| V0.2 触控识别 | 伪装 Magic Trackpad 2，`AppleMultitouchTrackpadHIDEventDriver` 接管；光标 / 滚动 / 左键生效 | ⏳ 计划中 |
+| V0.3 多指手势 | 双指捏合缩放、三指横滑、四指上滑调度中心、慢速分段 / 连续慢滑 | ⏳ 计划中 |
+| V0.4 手机输入（可选） | 手机网页在本地网络提供实时多指坐标，S3 继续做 USB Device | ⏳ 计划中 |
+| V1.0 真实硬件 | 接入 A1466 触控板传感器、压感与 Actuator 反馈 | ⏳ 后续 |
+
+> 每个阶段通过后，验证记录都会归档到 [`verification/`](verification/) 下，并附上可复现的命令与原始数据。
+
+## 仓库结构
+
+```
+├── docs/                 # 项目规划、开发环境、开发板接线
+├── firmware/
+│   └── esp32s3_hid_probe/    # V0.1：ESP-IDF TinyUSB HID 探测固件（键盘 + 鼠标）
+├── tools/                # macOS 主机侧辅助工具（事件采样、按键探测）
+└── verification/
+    └── v01/                  # V0.1 验证记录与原始数据
+```
+
+后续阶段会新增 `firmware/esp32s3_touch_probe/`、更多 `tools/` 与 `verification/v02`、`v03`、`v04`。
+
+## 硬件
+
+- ESP32-S3-N16R8 开发板（16 MB Flash + 8 MB Octal PSRAM）
+- 可传数据的 USB 线（接开发板的原生 USB / OTG 口）
+- 主机：Mac mini（Apple M6，macOS 27.2.1，arm64）验证环境
+- 后续：A1466（2013–2017 MacBook Air）拆机触控板 + 自绘 USB-C 转接板（Rev A）
+
+## 快速开始（V0.1）
+
+环境：ESP-IDF v6.1.1。首次构建会自动下载 `espressif/esp_tinyusb` 组件。
+
+```bash
+cd firmware/esp32s3_hid_probe
+idf.py set-target esp32s3
+idf.py build
+idf.py -p /dev/cu.usbmodem* flash monitor
+```
+
+烧录后设备会枚举为普通 HID 键盘 + 鼠标（`0x303a:0x4004`）：上电自动发一次 `a` 键并让光标走一个约 2 秒的方形轨迹；按板上的 BOOT 键会再发一轮。
+
+采集与观测工具见 [tools/README.md](tools/README.md)，完整验证方法、数据和结论见 [verification/v01/README.md](verification/v01/README.md)。
+
+> ⚠️ 该固件会真的向当前焦点窗口输入字符并移动指针，测试前请把光标和焦点放到安全位置。
+
+## 路线图
+
+- **V0.2**：切换到 Magic Trackpad 2（`05AC:0265`）身份，跑通多指触摸报告 → 在 macOS 上得到真实的指针、滚动与点击。
+- **V0.3**：多指手势——双指捏合缩放、三指横滑切换空间、四指上滑调出调度中心，以及可分段/连续的慢速诊断手势。
+- **V0.4（可选）**：手机网页通过本地 Wi-Fi 实时发送多指坐标，用于在真实触控板到货前验证输入管线。
+- **V1.0**：真实触控传感器接入、Force click（压感 + Actuator 0x53）、三指拖移、滚动惯性等。
+
+## 声明
+
+- 本项目仅用于个人学习、硬件 DIY 与协议研究。
+- Apple、Mac、Magic Trackpad、macOS 是 Apple Inc. 的商标。固件中使用的 `05AC:0265` 仅为在本机实验免驱协议，**不得用于商业销售、冒充官方产品或其它侵权用途**。
+- 仓库不包含 Apple 专有资料、拆机图纸或第三方受限制源码；仓库内未包含 `参考资料/` 目录。代码引用官方 ESP-IDF TinyUSB 示例的部分保留其原始许可（Unlicense OR CC0-1.0，见文件头 SPDX 标识）。
+- 本仓库暂未选择开源许可证；如无许可证，默认保留所有权利。如需复用，请先联系作者。
