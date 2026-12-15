@@ -1,0 +1,4 @@
+START Tue Dec 15 21:27:36 2026 window=key_probe listening=600s
+232.844	KeyPress	keysym=a	char='a'	keycode=97
+257.587	KeyPress	keysym=a	char='a'	keycode=97
+259.302	KeyPress	keysym=a	char='a'	keycode=97
