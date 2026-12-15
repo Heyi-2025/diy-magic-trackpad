@@ -2,7 +2,7 @@
 
 > 用一块 ESP32-S3 通过原生 USB 模拟 Magic Trackpad 2（`05AC:0265`），让 macOS 内置驱动直接接管，输出真实的指针移动、滚动、点击与多指手势——电脑端无需安装任何驱动。
 
-**当前进度：立项完成，正在验证 V0.1 基础 USB HID** 🚧
+**当前进度：Day 1 / V0.1 基础 USB HID 已通过** ✅（详见 [verification/v01](verification/v01/README.md)）
 
 ## 这个项目在做什么
 
@@ -16,7 +16,7 @@ Apple 的妙控板插到 Mac 上之所以"免驱"就能用多指手势，是因�
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| V0.1 基础通信 | ESP32-S3 原生 USB HID：按键 + 光标移动 | 🚧 验证中 |
+| V0.1 基础通信 | ESP32-S3 原生 USB HID：按键 + 光标移动 | ✅ 已完成 |
 | V0.2 触控识别 | 伪装 Magic Trackpad 2，`AppleMultitouchTrackpadHIDEventDriver` 接管；光标 / 滚动 / 左键生效 | ⏳ 计划中 |
 | V0.3 多指手势 | 双指捏合缩放、三指横滑、四指上滑调度中心、慢速分段 / 连续慢滑 | ⏳ 计划中 |
 | V0.4 手机输入（可选） | 手机网页在本地网络提供实时多指坐标，S3 继续做 USB Device | ⏳ 计划中 |
