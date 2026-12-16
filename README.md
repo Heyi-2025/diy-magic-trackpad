@@ -2,7 +2,7 @@
 
 > 用一块 ESP32-S3 通过原生 USB 模拟 Magic Trackpad 2（`05AC:0265`），让 macOS 内置驱动直接接管，输出真实的指针移动、滚动、点击与多指手势——电脑端无需安装任何驱动。
 
-**当前进度：Day 1 / V0.1 基础 USB HID 已通过** ✅（详见 [verification/v01](verification/v01/README.md)）
+**当前进度：V0.1 基础 USB HID + V0.2 原生驱动接管 + V0.3a 多指手势已通过** ✅（详见 [verification/v01](verification/v01/README.md)、[verification/v02](verification/v02/README.md)、[verification/v03](verification/v03/README.md)）
 
 ## 这个项目在做什么
 
@@ -17,8 +17,8 @@ Apple 的妙控板插到 Mac 上之所以"免驱"就能用多指手势，是因�
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | V0.1 基础通信 | ESP32-S3 原生 USB HID：按键 + 光标移动 | ✅ 已完成 |
-| V0.2 触控识别 | 伪装 Magic Trackpad 2，`AppleMultitouchTrackpadHIDEventDriver` 接管；光标 / 滚动 / 左键生效 | ⏳ 计划中 |
-| V0.3 多指手势 | 双指捏合缩放、三指横滑、四指上滑调度中心、慢速分段 / 连续慢滑 | ⏳ 计划中 |
+| V0.2 触控识别 | 伪装 Magic Trackpad 2（`05AC:0265`），`AppleMultitouchTrackpadHIDEventDriver` 接管；光标 / 滚动 / 左键生效 | ✅ 已完成 |
+| V0.3 多指手势 | V0.3a 双指捏合缩放、三指横滑、四指上滑调度中心（已验证）；慢速分段 / 连续慢滑（进行中） | 🚧 进行中 |
 | V0.4 手机输入（可选） | 手机网页在本地网络提供实时多指坐标，S3 继续做 USB Device | ⏳ 计划中 |
 | V1.0 真实硬件 | 接入 A1466 触控板传感器、压感与 Actuator 反馈 | ⏳ 后续 |
 
@@ -29,13 +29,16 @@ Apple 的妙控板插到 Mac 上之所以"免驱"就能用多指手势，是因�
 ```
 ├── docs/                 # 项目规划、开发环境、开发板接线
 ├── firmware/
-│   └── esp32s3_hid_probe/    # V0.1：ESP-IDF TinyUSB HID 探测固件（键盘 + 鼠标）
-├── tools/                # macOS 主机侧辅助工具（事件采样、按键探测）
+│   ├── esp32s3_hid_probe/    # V0.1：ESP-IDF TinyUSB HID 探测固件（键盘 + 鼠标）
+│   └── esp32s3_touch_probe/  # V0.2 + V0.3a：Magic Trackpad 2 模拟固件（原生驱动接管 + 合成多指手势）
+├── tools/                # macOS 主机侧辅助工具（事件采样、HID 命令、烧录、手势/窗口观测）
 └── verification/
-    └── v01/                  # V0.1 验证记录与原始数据
+    ├── v01/                  # V0.1 验证记录与原始数据
+    ├── v02/                  # V0.2 验证记录（原生驱动接管、光标 / 滚动 / 点击）
+    └── v03/                  # V0.3a 验证记录（6 个合成手势，`host/` 原始采集）
 ```
 
-后续阶段会新增 `firmware/esp32s3_touch_probe/`、更多 `tools/` 与 `verification/v02`、`v03`、`v04`。
+> 说明：V0.2 与 V0.3a 在同一个固件版本里合并交付——`esp32s3_touch_probe` 先实现 V0.2 的 `05AC:0265` 身份、Feature `0x01` 握手和三类输出报告，再直接叠加 V0.3a 的 6 个手势；V0.2 的验证证据仍单独归档在 `verification/v02/`。
 
 ## 硬件
 
@@ -44,9 +47,11 @@ Apple 的妙控板插到 Mac 上之所以"免驱"就能用多指手势，是因�
 - 主机：Mac mini（Apple M6，macOS 27.2.1，arm64）验证环境
 - 后续：A1466（2013–2017 MacBook Air）拆机触控板 + 自绘 USB-C 转接板（Rev A）
 
-## 快速开始（V0.1）
+## 快速开始
 
 环境：ESP-IDF v6.1.1。首次构建会自动下载 `espressif/esp_tinyusb` 组件。
+
+### V0.1 探测固件（`esp32s3_hid_probe`）
 
 ```bash
 cd firmware/esp32s3_hid_probe
@@ -57,14 +62,25 @@ idf.py -p /dev/cu.usbmodem* flash monitor
 
 烧录后设备会枚举为普通 HID 键盘 + 鼠标（`0x303a:0x4004`）：上电自动发一次 `a` 键并让光标走一个约 2 秒的方形轨迹；按板上的 BOOT 键会再发一轮。
 
-采集与观测工具见 [tools/README.md](tools/README.md)，完整验证方法、数据和结论见 [verification/v01/README.md](verification/v01/README.md)。
+### V0.2 + V0.3a 妙控板模拟固件（`esp32s3_touch_probe`，当前进度）
+
+```bash
+cd firmware/esp32s3_touch_probe
+idf.py build
+# 首次需手动进下载模式烧录一次；之后可用 tools/mt2_update.sh 免按键更新
+tools/mt2_update.sh
+```
+
+烧录后设备枚举为 `05AC:0265`（Magic Trackpad 2），由 macOS 原生驱动接管，等待约 2.5 秒后自动执行一轮 `AUTO-V3` 演示，按板载 BOOT 键循环 6 个手势（双指张开 / 捏合 / 三指横滑半程 / 四指上滑半程 / 三指横滑满程 / 四指上滑满程）；也可用 `tools/mt2_cmd.py gesture N` 从主机直接触发。
+
+采集与观测工具见 [tools/README.md](tools/README.md)，完整验证方法、数据和结论见 [verification/v01](verification/v01/README.md)、[verification/v02](verification/v02/README.md)、[verification/v03](verification/v03/README.md)。
 
 > ⚠️ 该固件会真的向当前焦点窗口输入字符并移动指针，测试前请把光标和焦点放到安全位置。
 
 ## 路线图
 
-- **V0.2**：切换到 Magic Trackpad 2（`05AC:0265`）身份，跑通多指触摸报告 → 在 macOS 上得到真实的指针、滚动与点击。
-- **V0.3**：多指手势——双指捏合缩放、三指横滑切换空间、四指上滑调出调度中心，以及可分段/连续的慢速诊断手势。
+- ~~**V0.2**：切换到 Magic Trackpad 2（`05AC:0265`）身份，跑通多指触摸报告 → 在 macOS 上得到真实的指针、滚动与点击。~~ ✅
+- **V0.3**：多指手势——双指捏合缩放、三指横滑切换空间、四指上滑调出调度中心（V0.3a ✅），以及可分段/连续的慢速诊断手势（V0.3b–d 进行中）。
 - **V0.4（可选）**：手机网页通过本地 Wi-Fi 实时发送多指坐标，用于在真实触控板到货前验证输入管线。
 - **V1.0**：真实触控传感器接入、Force click（压感 + Actuator 0x53）、三指拖移、滚动惯性等。
 
