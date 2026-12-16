@@ -156,6 +156,9 @@ static volatile int s_req_action;
  * s_slow_req: 1..100 步进, 101 释放, 102 取消, 0=无请求 */
 static volatile int s_slow_req;
 static volatile int s_slow_dir_req;
+/* 2026-12-16: BOOT 分段慢速手势的轴模式：0=横向三指切空间(默认)，1=纵向三指上滑(调度中心)。
+ * 主机命令 Feature 0xE1 mode=5 切换；纵向一轮完成后自动回到 0。 */
+static volatile int s_slow_mode;
 
 /* ---------------- TinyUSB HID 回调 ---------------- */
 uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance)
@@ -234,7 +237,7 @@ uint16_t tud_hid_get_report_cb(uint8_t instance, uint8_t report_id, hid_report_t
 }
 
 /* 主机命令(Feature 0xE1)统一处理：TinyUSB 已把与 report_id 相同的首字节剥掉，
- * buffer[0] 是 mode。mode 3=手势(N), mode 4=慢速三指分段(百分比,方向), 其他=重启/下载。 */
+ * buffer[0] 是 mode。mode 3=手势(N), mode 4=慢速三指分段(百分比,方向), mode 5=慢速轴模式, 其他=重启/下载。 */
 static void handle_host_cmd(uint8_t const *buffer, uint16_t bufsize)
 {
     uint8_t mode = (bufsize >= 1) ? buffer[0] : 0;
@@ -247,6 +250,10 @@ static void handle_host_cmd(uint8_t const *buffer, uint16_t bufsize)
         s_slow_dir_req = dir;
         s_slow_req = (pct == 0) ? 102 : (pct > 101 ? 101 : pct);
         dbg("REQ slow pct=%d dir=%d", pct, dir);
+    } else if (mode == 5) {
+        int m = (bufsize >= 2) ? buffer[1] : 0;
+        s_slow_mode = (m == 1) ? 1 : 0;
+        dbg("REQ slowmode=%d (%s)", s_slow_mode, s_slow_mode ? "up" : "side");
     } else {
         s_reboot_req = mode;
         dbg("REQ reboot mode=%d", s_reboot_req);
@@ -808,6 +815,8 @@ static void gesture_slide_n(const char *name, int n, int vertical, int16_t from,
 #define SLOW_Y (-200)
 #define SLOW_X_R0 (-1200)
 #define SLOW_X_R1 (1600)
+#define SLOW_Y0 (-1600)   // 纵向起点(靠下)
+#define SLOW_Y1 (1300)    // 纵向终点(靠上)
 #define SLOW_BASE_GAP 1200
 #define SLOW_IDLE_TIMEOUT_MS 20000
 #define SLOW_UNITS_PER_STEP 8
@@ -816,41 +825,60 @@ static const uint8_t SLOW_BOOT_STEPS[] = {10, 15, 25, 35, 40, 45, 50, 55, 60, 70
 
 typedef struct {
     bool active;              // 三指正在接触保持中
-    int dir;                  // +1: 手指从左向右；-1: 从右向左
+    int axis;                 // 0=横向(切空间) 1=纵向(调度中心)
+    int dir;                  // 横向: +1=手指从左向右(R) -1=从右向左(L)；纵向: +1=从下向上(U) -1=从上向下(D)
     int pct;                  // 当前进度 0..100
-    int16_t pos;              // 当前三指整体偏移
+    int16_t pos;              // 当前三指整体偏移（横向为 x，纵向为 y）
     gfinger_t f[SLOW_N];
     TickType_t last_cmd_tick;   // 最近一次推进时间（空闲超时用）
     TickType_t last_frame_tick; // 最近一帧发送时间（保持帧时间戳用）
 } slow_swipe_t;
 
 static slow_swipe_t s_slow;
-/* 下一段手势方向：默认 -1 = 手指从右向左滑（pos 1600→-1200），屏幕内容左移，露出右侧
+/* 下一段横向手势方向：默认 -1 = 手指从右向左滑（pos 1600→-1200），屏幕内容左移，露出右侧
  * 的下一个空间（主桌面 → 右侧全屏页面/下一个桌面）；一段完成后自动交替为 +1 返回。 */
 static int s_slow_next_dir = -1;
 static int s_slow_boot_idx;      // BOOT 分段索引
 
-static int16_t slow_pos_of_pct(int dir, int pct)
+static const char *slow_dir_label(int axis, int dir)
 {
-    int from = (dir > 0) ? SLOW_X_R0 : SLOW_X_R1;
-    int to = (dir > 0) ? SLOW_X_R1 : SLOW_X_R0;
+    if (axis == 1) return dir > 0 ? "U" : "D";
+    return dir > 0 ? "R" : "L";
+}
+
+static int16_t slow_pos_of_pct(int axis, int dir, int pct)
+{
+    int from, to;
+    if (axis == 1) {
+        from = (dir > 0) ? SLOW_Y0 : SLOW_Y1;
+        to = (dir > 0) ? SLOW_Y1 : SLOW_Y0;
+    } else {
+        from = (dir > 0) ? SLOW_X_R0 : SLOW_X_R1;
+        to = (dir > 0) ? SLOW_X_R1 : SLOW_X_R0;
+    }
     return (int16_t)(from + (to - from) * pct / 100);
 }
 
 static void slow_apply_pos(int16_t pos)
 {
     for (int i = 0; i < SLOW_N; i++) {
-        s_slow.f[i].x = (int16_t)((i - 1) * SLOW_BASE_GAP + pos);
-        s_slow.f[i].y = SLOW_Y;
+        if (s_slow.axis == 1) {
+            s_slow.f[i].x = (int16_t)((i - 1) * SLOW_BASE_GAP);
+            s_slow.f[i].y = pos;
+        } else {
+            s_slow.f[i].x = (int16_t)((i - 1) * SLOW_BASE_GAP + pos);
+            s_slow.f[i].y = SLOW_Y;
+        }
     }
     s_slow.pos = pos;
 }
 
 /* 开始一段新手势：三指在原点落下（2 帧 START），切到 ACTIVE，等第一次推进 */
-static void slow_begin(int dir)
+static void slow_begin(int axis, int dir)
 {
     memset(&s_slow, 0, sizeof(s_slow));
     s_slow.active = true;
+    s_slow.axis = axis;
     s_slow.dir = dir;
     s_slow.pct = 0;
     for (int i = 0; i < SLOW_N; i++) {
@@ -858,8 +886,9 @@ static void slow_begin(int dir)
         s_slow.f[i].state = GF_START;
         s_slow.f[i].id = (uint8_t)(5 + i);
     }
-    slow_apply_pos(slow_pos_of_pct(dir, 0));
-    dbg("SLOW begin dir=%s at pos=%d", dir > 0 ? "R" : "L", s_slow.pos);
+    slow_apply_pos(slow_pos_of_pct(axis, dir, 0));
+    dbg("SLOW begin axis=%s dir=%s at pos=%d", axis == 1 ? "V" : "H",
+        slow_dir_label(axis, dir), s_slow.pos);
     gf_send_ts(s_slow.f, SLOW_N, 8, 0, 64);
     gf_send_ts(s_slow.f, SLOW_N, 8, 0, 64);
     for (int i = 0; i < SLOW_N; i++) s_slow.f[i].state = GF_ACTIVE;
@@ -870,13 +899,14 @@ static void slow_begin(int dir)
 /* 从当前进度平滑移动到 target_pct（约 8 单位/帧，8ms 一帧），到位后停留（不抬手） */
 static void slow_move_to(int target_pct)
 {
-    int16_t target_pos = slow_pos_of_pct(s_slow.dir, target_pct);
+    int16_t target_pos = slow_pos_of_pct(s_slow.axis, s_slow.dir, target_pct);
     int delta = (int)target_pos - (int)s_slow.pos;
     int steps = (delta >= 0 ? delta : -delta) / SLOW_UNITS_PER_STEP;
     if (steps < 4) steps = 4;
     if (steps > 120) steps = 120;
-    dbg("SLOW move %d%%->%d%% dir=%s pos=%d->%d frames=%d",
-        s_slow.pct, target_pct, s_slow.dir > 0 ? "R" : "L", s_slow.pos, target_pos, steps);
+    dbg("SLOW move %d%%->%d%% axis=%s dir=%s pos=%d->%d frames=%d",
+        s_slow.pct, target_pct, s_slow.axis == 1 ? "V" : "H",
+        slow_dir_label(s_slow.axis, s_slow.dir), s_slow.pos, target_pos, steps);
     int16_t start_pos = s_slow.pos;
     for (int i = 1; i <= steps; i++) {
         slow_apply_pos((int16_t)(start_pos + (int)delta * i / steps));
@@ -899,27 +929,42 @@ static void slow_hold_tick(void)
     s_slow.last_frame_tick = xTaskGetTickCount();
 }
 
-/* 抬手结束当前段（why 仅用于日志）；flip=1 时下一段换方向 */
+/* 抬手结束当前段（why 仅用于日志）；flip=1 时：横向下一段换方向；纵向完成后 BOOT 模式回到横向 */
 static void slow_end(const char *why, bool flip)
 {
     if (!s_slow.active) return;
-    int pct = s_slow.pct, dir = s_slow.dir;
+    int pct = s_slow.pct, axis = s_slow.axis, dir = s_slow.dir;
     gf_lift(s_slow.f, SLOW_N, 0);
     s_slow.active = false;
     s_slow.pct = 0;
     s_slow_boot_idx = 0;
-    if (flip) s_slow_next_dir = -dir;
-    dbg("SLOW end (%s) pct=%d dir=%s next=%s", why, pct, dir > 0 ? "R" : "L",
-        s_slow_next_dir > 0 ? "R" : "L");
+    if (flip) {
+        if (axis == 1) {
+            s_slow_mode = 0;
+        } else {
+            s_slow_next_dir = -dir;
+        }
+    }
+    dbg("SLOW end (%s) pct=%d axis=%s dir=%s mode=%s next=%s", why, pct,
+        axis == 1 ? "V" : "H", slow_dir_label(axis, dir),
+        s_slow_mode == 1 ? "up" : "side",
+        s_slow_mode == 1 ? "U" : (s_slow_next_dir > 0 ? "R" : "L"));
 }
 
-/* 处理一次"推进到 pct 并保持" / 释放 / 取消请求 */
+/* 处理一次"推进到 pct 并保持" / 释放 / 取消请求
+ * dir_req: 0=自动(BOOT 轴模式) 1=右 2=左 3=上 4=下；只在开始新一段时生效 */
 static void slow_handle_req(int req, int dir_req)
 {
     if (req >= 1 && req <= 100) {
         if (!s_slow.active) {
-            int dir = (dir_req == 1) ? +1 : (dir_req == 2) ? -1 : s_slow_next_dir;
-            slow_begin(dir);
+            int axis, dir;
+            if (dir_req == 3) { axis = 1; dir = +1; }
+            else if (dir_req == 4) { axis = 1; dir = -1; }
+            else if (dir_req == 1) { axis = 0; dir = +1; }
+            else if (dir_req == 2) { axis = 0; dir = -1; }
+            else if (s_slow_mode == 1) { axis = 1; dir = +1; }
+            else { axis = 0; dir = s_slow_next_dir; }
+            slow_begin(axis, dir);
         }
         slow_move_to(req);
         dbg("SLOW hold pct=%d", s_slow.pct);

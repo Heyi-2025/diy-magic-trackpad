@@ -1,0 +1,128 @@
+候选接口路径: 1 个，尝试读取日志…
+--- 固件日志 5132 字节 ---
+[31] BOOT firmware v0.2 mt2-emu
+[387] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[623] GET FDB n=75
+[631] SET F02 -> MT 1
+[641] ACT SET F21 n=1
+[657] SET F99 n=2 98 3A
+[658] ACT SET F22 n=13
+[659] ACT SET F23 n=13
+[3140] SLOW-SWIPE firmware ready: BOOT=step 10/15/25/35/40/45/50/55/60/70/80/90/100%, host 'mt2_cmd.py slow N'
+[9394] REQ slowmode=1 (up)
+[10045] REQ slow pct=10 dir=0
+[10050] SLOW begin axis=V dir=U at pos=-1600
+[10066] SLOW move 0%->10% axis=V dir=U pos=-1600->-1310 frames=36
+[10354] SLOW hold pct=10
+[11056] REQ slow pct=15 dir=0
+[11064] SLOW move 10%->15% axis=V dir=U pos=-1310->-1165 frames=18
+[11208] SLOW hold pct=15
+[12073] REQ slow pct=25 dir=0
+[12078] SLOW move 15%->25% axis=V dir=U pos=-1165->-875 frames=36
+[12366] SLOW hold pct=25
+[13024] REQ slow pct=35 dir=0
+[13026] SLOW move 25%->35% axis=V dir=U pos=-875->-585 frames=36
+[13314] SLOW hold pct=35
+[14004] REQ slow pct=50 dir=0
+[14014] SLOW move 35%->50% axis=V dir=U pos=-585->-150 frames=54
+[14446] SLOW hold pct=50
+[14971] REQ slow pct=65 dir=0
+[14976] SLOW move 50%->65% axis=V dir=U pos=-150->285 frames=54
+[15408] SLOW hold pct=65
+[15966] REQ slow pct=80 dir=0
+[15968] SLOW move 65%->80% axis=V dir=U pos=285->720 frames=54
+[16400] SLOW hold pct=80
+[16959] REQ slow pct=100 dir=0
+[16960] SLOW move 80%->100% axis=V dir=U pos=720->1300 frames=72
+[17536] SLOW hold pct=100
+[29429] REQ slow pct=101 dir=0
+[29698] SLOW end (release) pct=100 axis=V dir=U mode=side next=L
+[50243] REQ slow pct=100 dir=3
+[50248] SLOW begin axis=V dir=U at pos=-1600
+[50264] SLOW move 0%->100% axis=V dir=U pos=-1600->1300 frames=120
+[51224] SLOW hold pct=100
+[52013] REQ slow pct=101 dir=0
+[52276] SLOW end (release) pct=100 axis=V dir=U mode=side next=L
+[72977] REQ slowmode=1 (up)
+[73085] REQ slow pct=10 dir=0
+[73086] SLOW begin axis=V dir=U at pos=-1600
+[73102] SLOW move 0%->10% axis=V dir=U pos=-1600->-1310 frames=36
+[73390] SLOW hold pct=10
+[73655] REQ slow pct=15 dir=0
+[73660] SLOW move 10%->15% axis=V dir=U pos=-1310->-1165 frames=18
+[73804] SLOW hold pct=15
+[74248] REQ slow pct=25 dir=0
+[74254] SLOW move 15%->25% axis=V dir=U pos=-1165->-875 frames=36
+[74542] SLOW hold pct=25
+[74944] REQ slow pct=35 dir=0
+[74952] SLOW move 25%->35% axis=V dir=U pos=-875->-585 frames=36
+[75240] SLOW hold pct=35
+[75533] REQ slow pct=40 dir=0
+[75540] SLOW move 35%->40% axis=V dir=U pos=-585->-440 frames=18
+[75684] SLOW hold pct=40
+[76126] REQ slow pct=45 dir=0
+[76134] SLOW move 40%->45% axis=V dir=U pos=-440->-295 frames=18
+[76278] SLOW hold pct=45
+[76719] REQ slow pct=50 dir=0
+[76728] SLOW move 45%->50% axis=V dir=U pos=-295->-150 frames=18
+[76872] SLOW hold pct=50
+[77428] REQ slow pct=55 dir=0
+[77432] SLOW move 50%->55% axis=V dir=U pos=-150->-5 frames=18
+[77576] SLOW hold pct=55
+[78024] REQ slow pct=60 dir=0
+[78026] SLOW move 55%->60% axis=V dir=U pos=-5->140 frames=18
+[78170] SLOW hold pct=60
+[78616] REQ slow pct=70 dir=0
+[78620] SLOW move 60%->70% axis=V dir=U pos=140->430 frames=36
+[78908] SLOW hold pct=70
+[79208] REQ slow pct=80 dir=0
+[79218] SLOW move 70%->80% axis=V dir=U pos=430->720 frames=36
+[79506] SLOW hold pct=80
+[79799] REQ slow pct=90 dir=0
+[79806] SLOW move 80%->90% axis=V dir=U pos=720->1010 frames=36
+[80094] SLOW hold pct=90
+[80391] REQ slow pct=100 dir=0
+[80394] SLOW move 90%->100% axis=V dir=U pos=1010->1300 frames=36
+[80682] SLOW hold pct=100
+[81267] REQ slow pct=101 dir=0
+[81534] SLOW end (release) pct=100 axis=V dir=U mode=side next=L
+[101268] REQ slow pct=50 dir=3
+[101274] SLOW begin axis=V dir=U at pos=-1600
+[101290] SLOW move 0%->50% axis=V dir=U pos=-1600->-150 frames=120
+[102250] SLOW hold pct=50
+[102911] REQ slow pct=101 dir=0
+[103182] SLOW end (release) pct=50 axis=V dir=U mode=side next=L
+[108210] REQ slow pct=65 dir=3
+[108212] SLOW begin axis=V dir=U at pos=-1600
+[108228] SLOW move 0%->65% axis=V dir=U pos=-1600->285 frames=120
+[109188] SLOW hold pct=65
+[109853] REQ slow pct=101 dir=0
+[110120] SLOW end (release) pct=65 axis=V dir=U mode=side next=L
+[116460] REQ slow pct=80 dir=3
+[116470] SLOW begin axis=V dir=U at pos=-1600
+[116486] SLOW move 0%->80% axis=V dir=U pos=-1600->720 frames=120
+[117446] SLOW hold pct=80
+[118121] REQ slow pct=101 dir=0
+[118390] SLOW end (release) pct=80 axis=V dir=U mode=side next=L
+[129342] REQ slow pct=55 dir=3
+[129350] SLOW begin axis=V dir=U at pos=-1600
+[129366] SLOW move 0%->55% axis=V dir=U pos=-1600->-5 frames=120
+[130326] SLOW hold pct=55
+[130985] REQ slow pct=101 dir=0
+[131248] SLOW end (release) pct=55 axis=V dir=U mode=side next=L
+[136113] REQ slow pct=58 dir=3
+[136118] SLOW begin axis=V dir=U at pos=-1600
+[136134] SLOW move 0%->58% axis=V dir=U pos=-1600->82 frames=120
+[137094] SLOW hold pct=58
+[137754] REQ slow pct=101 dir=0
+[138026] SLOW end (release) pct=58 axis=V dir=U mode=side next=L
+[144175] REQ slow pct=60 dir=3
+[144176] SLOW begin axis=V dir=U at pos=-1600
+[144192] SLOW move 0%->60% axis=V dir=U pos=-1600->140 frames=120
+[145152] SLOW hold pct=60
+[145818] REQ slow pct=101 dir=0
+[146084] SLOW end (release) pct=60 axis=V dir=U mode=side next=L

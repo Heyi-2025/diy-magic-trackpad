@@ -1,0 +1,123 @@
+候选接口路径: 1 个，尝试读取日志…
+--- 固件日志 4493 字节 ---
+[31] BOOT firmware v0.2 mt2-emu
+[400] MOUNTED
+[400] GET F00 reqlen=2
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[628] SET F02 -> MT 1
+[636] ACT SET F21 n=1
+[651] SET F99 n=2 98 3A
+[652] ACT SET F22 n=13
+[652] ACT SET F23 n=13
+[3130] SLOW-SWIPE firmware ready: BOOT=step 10/15/25/35/40/45/50/55/60/70/80/90/100%, host 'mt2_cmd.py slow N'
+[146610] BOOT #1 mt=1 slow=0
+[146610] SLOW boot step 1/13 -> 10%
+[146610] SLOW begin dir=L at pos=1600
+[146626] SLOW move 0%->10% dir=L pos=1600->1320 frames=35
+[146906] SLOW hold pct=10
+[147416] BOOT #2 mt=1 slow=1
+[147416] SLOW boot step 2/13 -> 15%
+[147416] SLOW move 10%->15% dir=L pos=1320->1180 frames=17
+[147552] SLOW hold pct=15
+[147892] BOOT #3 mt=1 slow=1
+[147892] SLOW boot step 3/13 -> 25%
+[147892] SLOW move 15%->25% dir=L pos=1180->900 frames=35
+[148173] SLOW hold pct=25
+[148213] BOOT #4 mt=1 slow=1
+[148213] SLOW boot step 4/13 -> 35%
+[148213] SLOW move 25%->35% dir=L pos=900->620 frames=35
+[148494] SLOW hold pct=35
+[148694] BOOT #5 mt=1 slow=1
+[148694] SLOW boot step 5/13 -> 40%
+[148694] SLOW move 35%->40% dir=L pos=620->480 frames=17
+[148831] SLOW hold pct=40
+[149131] BOOT #6 mt=1 slow=1
+[149131] SLOW boot step 6/13 -> 45%
+[149131] SLOW move 40%->45% dir=L pos=480->340 frames=17
+[149268] SLOW hold pct=45
+[149458] BOOT #7 mt=1 slow=1
+[149458] SLOW boot step 7/13 -> 50%
+[149458] SLOW move 45%->50% dir=L pos=340->200 frames=17
+[149595] SLOW hold pct=50
+[149765] BOOT #8 mt=1 slow=1
+[149765] SLOW boot step 8/13 -> 55%
+[149765] SLOW move 50%->55% dir=L pos=200->60 frames=17
+[149902] SLOW hold pct=55
+[150422] BOOT #9 mt=1 slow=1
+[150422] SLOW boot step 9/13 -> 60%
+[150422] SLOW move 55%->60% dir=L pos=60->-80 frames=17
+[150559] SLOW hold pct=60
+[150629] BOOT #10 mt=1 slow=1
+[150629] SLOW boot step 10/13 -> 70%
+[150629] SLOW move 60%->70% dir=L pos=-80->-360 frames=35
+[150910] SLOW hold pct=70
+[151000] BOOT #11 mt=1 slow=1
+[151000] SLOW boot step 11/13 -> 80%
+[151000] SLOW move 70%->80% dir=L pos=-360->-640 frames=35
+[151281] SLOW hold pct=80
+[151371] BOOT #12 mt=1 slow=1
+[151371] SLOW boot step 12/13 -> 90%
+[151371] SLOW move 80%->90% dir=L pos=-640->-920 frames=35
+[151652] SLOW hold pct=90
+[151702] BOOT #13 mt=1 slow=1
+[151702] SLOW boot step 13/13 -> 100%
+[151702] SLOW move 90%->100% dir=L pos=-920->-1200 frames=35
+[151983] SLOW hold pct=100
+[152365] SLOW end (complete) pct=100 dir=L next=R
+[153335] BOOT #14 mt=1 slow=0
+[153335] SLOW boot step 1/13 -> 10%
+[153335] SLOW begin dir=R at pos=-1200
+[153351] SLOW move 0%->10% dir=R pos=-1200->-920 frames=35
+[153631] SLOW hold pct=10
+[154301] BOOT #15 mt=1 slow=1
+[154301] SLOW boot step 2/13 -> 15%
+[154301] SLOW move 10%->15% dir=R pos=-920->-780 frames=17
+[154438] SLOW hold pct=15
+[154508] BOOT #16 mt=1 slow=1
+[154508] SLOW boot step 3/13 -> 25%
+[154508] SLOW move 15%->25% dir=R pos=-780->-500 frames=35
+[154789] SLOW hold pct=25
+[154879] BOOT #17 mt=1 slow=1
+[154879] SLOW boot step 4/13 -> 35%
+[154879] SLOW move 25%->35% dir=R pos=-500->-220 frames=35
+[155160] SLOW hold pct=35
+[155230] BOOT #18 mt=1 slow=1
+[155230] SLOW boot step 5/13 -> 40%
+[155230] SLOW move 35%->40% dir=R pos=-220->-80 frames=17
+[155367] SLOW hold pct=40
+[155397] BOOT #19 mt=1 slow=1
+[155397] SLOW boot step 6/13 -> 45%
+[155397] SLOW move 40%->45% dir=R pos=-80->60 frames=17
+[155534] SLOW hold pct=45
+[156154] BOOT #20 mt=1 slow=1
+[156154] SLOW boot step 7/13 -> 50%
+[156154] SLOW move 45%->50% dir=R pos=60->200 frames=17
+[156291] SLOW hold pct=50
+[156361] BOOT #21 mt=1 slow=1
+[156361] SLOW boot step 8/13 -> 55%
+[156361] SLOW move 50%->55% dir=R pos=200->340 frames=17
+[156498] SLOW hold pct=55
+[156528] BOOT #22 mt=1 slow=1
+[156528] SLOW boot step 9/13 -> 60%
+[156528] SLOW move 55%->60% dir=R pos=340->480 frames=17
+[156665] SLOW hold pct=60
+[156705] BOOT #23 mt=1 slow=1
+[156705] SLOW boot step 10/13 -> 70%
+[156705] SLOW move 60%->70% dir=R pos=480->760 frames=35
+[156986] SLOW hold pct=70
+[157056] BOOT #24 mt=1 slow=1
+[157056] SLOW boot step 11/13 -> 80%
+[157056] SLOW move 70%->80% dir=R pos=760->1040 frames=35
+[157337] SLOW hold pct=80
+[157427] BOOT #25 mt=1 slow=1
+[157427] SLOW boot step 12/13 -> 90%
+[157427] SLOW move 80%->90% dir=R pos=1040->1320 frames=35
+[157708] SLOW hold pct=90
+[157798] BOOT #26 mt=1 slow=1
+[157798] SLOW boot step 13/13 -> 100%
+[157798] SLOW move 90%->100% dir=R pos=1320->1600 frames=35
+[158079] SLOW hold pct=100
+[158461] SLOW end (complete) pct=100 dir=R next=L
