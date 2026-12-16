@@ -1,0 +1,1599 @@
+=== poll 23:08:49.269 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[393] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[626] SET F02 -> MT 1
+[631] ACT SET F21 n=1
+[645] SET F99 n=2 98 3A
+[646] ACT SET F22 n=13
+[646] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:08:50.959 (+59B) ===
+
+[89671] REQ reboot mode=1
+[89680] REBOOT mode=1 (download)
+=== poll 23:08:56.152 (+303B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+=== poll 23:09:00.143 (+439B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+=== poll 23:09:01.907 (+439B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+=== poll 23:09:02.752 (+544B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+=== poll 23:09:06.240 (+645B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+=== poll 23:09:08.469 (+645B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+=== poll 23:09:08.913 (+69B) ===
+
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+=== poll 23:09:09.786 (+40B) ===
+
+[14190] GESTURE B4-swipe-right-8ms done
+=== poll 23:09:11.986 (+754B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+=== poll 23:09:12.865 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:14.621 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:17.278 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:18.137 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:23.883 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:25.206 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:26.915 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:27.731 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:29.423 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:30.696 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:31.517 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:32.766 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:33.603 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:34.473 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:35.326 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:37.032 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:38.702 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:39.991 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:41.258 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:44.232 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:45.086 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:46.354 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:47.177 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:48.032 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:48.847 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:50.119 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:50.934 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:52.694 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:53.969 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:55.701 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:56.967 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:58.188 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:59.031 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:09:59.916 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:01.231 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:02.915 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:05.015 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:05.881 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:07.137 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:07.978 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:08.836 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:10.088 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:10.928 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:12.191 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:13.449 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:14.701 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:16.010 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:16.840 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:17.686 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:18.997 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:20.278 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:22.015 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:24.598 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:25.463 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:27.627 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:28.501 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:29.779 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:31.897 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:33.158 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:34.441 (+783B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[383] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[622] SET F01 sel sub=DB len=75
+[622] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[629] SET F02 -> MT 1
+[640] ACT SET F21 n=1
+[654] SET F99 n=2 98 3A
+[655] ACT SET F22 n=13
+[656] ACT SET F23 n=13
+[3130] AUTO-B sequence start
+[3130] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+[3582] GESTURE B1-swipe-right-4ms done
+[6582] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+[7034] GESTURE B2-swipe-left-4ms done
+[10034] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[10286] GESTURE B3-scroll-4ms done
+[13286] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+[14190] GESTURE B4-swipe-right-8ms done
+[17190] AUTO-B sequence done
+=== poll 23:10:47.518 (+56B) ===
+
+[112096] REQ reboot mode=2
+[112100] REBOOT mode=2 (app)
+=== poll 23:10:48.365 (+109B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[350] MOUNTED
+[370] HEARTBEAT start (idle GONE frames)
+[382] GET F00 reqlen=2
+=== poll 23:10:48.775 (+194B) ===
+
+[591] SET F01 sel sub=DB len=75
+[591] GET F01 -> DB 00 4B 00
+[591] GET FDB n=75
+[596] SET F02 -> MT 1
+[604] ACT SET F21 n=1
+[619] SET F99 n=2 98 3A
+[620] ACT SET F22 n=13
+[620] ACT SET F23 n=13
+=== poll 23:10:51.403 (+97B) ===
+
+[3100] AUTO-B sequence start
+[3100] GESTURE B1-swipe-right-4ms mt=1 x:-1500->1500 gap=4 hdr_dx=0
+=== poll 23:10:51.833 (+39B) ===
+
+[3552] GESTURE B1-swipe-right-4ms done
+=== poll 23:10:54.451 (+67B) ===
+
+[6552] GESTURE B2-swipe-left-4ms mt=1 x:1500->-1500 gap=4 hdr_dx=0
+=== poll 23:10:54.898 (+38B) ===
+
+[7004] GESTURE B2-swipe-left-4ms done
+=== poll 23:10:57.988 (+66B) ===
+
+[10004] GESTURE B3-scroll-4ms scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+=== poll 23:10:58.431 (+35B) ===
+
+[10256] GESTURE B3-scroll-4ms done
+=== poll 23:11:01.530 (+69B) ===
+
+[13256] GESTURE B4-swipe-right-8ms mt=1 x:-1500->1500 gap=8 hdr_dx=0
+=== poll 23:11:02.419 (+40B) ===
+
+[14160] GESTURE B4-swipe-right-8ms done
+=== poll 23:11:05.065 (+29B) ===
+
+[17160] AUTO-B sequence done
+=== poll 23:11:16.769 (+303B) ===
+[31] BOOT firmware v0.2 mt2-emu
+[380] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[621] SET F01 sel sub=DB len=75
+[621] GET F01 -> DB 00 4B 00
+[621] GET FDB n=75
+[627] SET F02 -> MT 1
+[635] ACT SET F21 n=1
+[648] SET F99 n=2 98 3A
+[649] ACT SET F22 n=13
+[649] ACT SET F23 n=13
+POLL_END 23:11:19

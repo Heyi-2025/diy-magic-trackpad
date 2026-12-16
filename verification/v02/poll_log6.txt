@@ -1,0 +1,46 @@
+=== poll 23:05:34.570 (+1345B) ===
+[30] BOOT firmware v0.2 mt2-emu
+[380] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[620] SET F01 raw n=1
+[620] GET F01 -> DB 00 02 00
+[620] GET FDB n=2
+[620] SET F01 raw n=1
+[620] GET F01 -> D1 00 02 00
+[620] GET Frem? D1 type=3
+[620] SET F01 raw n=1
+[620] GET F01 -> D3 00 02 00
+[620] GET Frem? D3 type=3
+[620] SET F01 raw n=1
+[620] GET F01 -> D0 00 02 00
+[620] GET Frem? D0 type=3
+[620] SET F01 raw n=1
+[620] GET F01 -> A1 00 02 00
+[620] GET Frem? A1 type=3
+[620] SET F01 raw n=1
+[620] GET F01 -> D9 00 02 00
+[620] GET Frem? D9 type=3
+[620] SET F01 raw n=1
+[620] GET F01 -> 7F 00 02 00
+[620] GET Frem? 7F type=3
+[620] SET F02 -> MT 1
+[3130] AUTO-A sequence start
+[3130] GESTURE A1-hdrmouse hdrmouse dx=20 dy=0 frames=40 gap=8 mt=1
+[3520] GESTURE A1-hdrmouse done
+[6520] GESTURE A2-swipe-4ms mt=1 x:-3500->3500 gap=4 hdr_dx=0
+[7640] GESTURE A2-swipe-4ms done
+[10640] GESTURE A3-swipe-8ms-dx mt=1 x:-3500->3500 gap=8 hdr_dx=12
+[11760] GESTURE A3-swipe-8ms-dx done
+[14760] GESTURE A4-scroll-4ms scroll2 dy=-1200 gap=4 bt2tpl=0 mt=1
+[15380] GESTURE A4-scroll-4ms done
+[18380] GESTURE A5-scroll-bt2tpl scroll2 dy=-1200 gap=8 bt2tpl=1 mt=1
+[19000] GESTURE A5-scroll-bt2tpl done
+[22000] GESTURE A6-scroll-4ms-bt2tpl scroll2 dy=-1200 gap=4 bt2tpl=1 mt=1
+[22620] GESTURE A6-scroll-4ms-bt2tpl done
+[25620] AUTO-A sequence done
+=== poll 23:05:36.286 (+61B) ===
+
+[253820] REQ reboot mode=1
+[253840] REBOOT mode=1 (download)
+POLL_END 23:08:34

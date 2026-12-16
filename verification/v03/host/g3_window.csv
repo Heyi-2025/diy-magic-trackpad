@@ -1,0 +1,8 @@
+START t0=1797350237.332
+0.000,SIG,n=5,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1441x901;universalAccessAuthWarn|设备控制和数据访问（事件）|L0|461x181;访达|最近使用|L0|920x436;系统设置|输入监控|L0|740x625;BetterDisplay||L0|1x1
+0.000,TICK,front=WorkApp
+1.066,SIG,n=7,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1441x901;universalAccessAuthWarn|设备控制和数据访问（事件）|L0|461x181;访达|最近使用|L0|920x436;ChatGPT||L0|1920x32;ChatGPT|Find gi|L0|1920x1080;系统设置|输入监控|L0|740x625;BetterDisplay||L0|1x1
+1.066,TICK,front=WorkApp
+2.119,SIG,n=5,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1441x901;universalAccessAuthWarn|设备控制和数据访问（事件）|L0|461x181;访达|最近使用|L0|920x436;系统设置|输入监控|L0|740x625;BetterDisplay||L0|1x1
+2.119,TICK,front=WorkApp
+3.143,TICK,front=WorkApp

@@ -1,0 +1,6 @@
+START t0=1797350352.386
+0.000,SIG,n=8,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;Safari浏览器|Zoom Test|L0|1324x940;访达|应用程序|L0|920x436;访达|最近使用|L0|920x436;预览|screen_now2|L0|1536x916;WorkApp|WorkApp|L0|1441x901;universalAccessAuthWarn|设备控制和数据访问（事件）|L0|461x181;系统设置|输入监控|L0|740x625;BetterDisplay||L0|1x1
+0.000,TICK,front=Safari浏览器
+1.065,TICK,front=Safari浏览器
+2.100,TICK,front=Safari浏览器
+3.133,TICK,front=Safari浏览器

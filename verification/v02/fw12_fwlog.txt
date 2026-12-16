@@ -1,0 +1,26 @@
+候选接口路径: 1 个，尝试读取日志…
+--- 固件日志 839 字节 ---
+[31] BOOT firmware v0.2 mt2-emu
+[379] GET F00 reqlen=2
+[400] MOUNTED
+[420] HEARTBEAT start (idle GONE frames)
+[621] SET F01 sel sub=DB len=75
+[621] GET F01 -> DB 00 4B 00
+[622] GET FDB n=75
+[626] SET F02 -> MT 1
+[633] ACT SET F21 n=1
+[647] SET F99 n=2 98 3A
+[648] ACT SET F22 n=13
+[649] ACT SET F23 n=13
+[3130] AUTO-E sequence start
+[3130] GESTURE E1-move-right-8B hdrmouse8 dx=8 dy=0 frames=30 gap=8 mt=1
+[3370] GESTURE E1-move-right-8B done
+[4870] GESTURE E2-scroll-dn scroll2 dy=-600 gap=4 bt2tpl=0 mt=1
+[5122] GESTURE E2-scroll-dn done
+[6622] GESTURE E3-scroll-up scroll2 dy=600 gap=4 bt2tpl=0 mt=1
+[6874] GESTURE E3-scroll-up done
+[8374] GESTURE E4-click click mt=1
+[8422] GESTURE E4-click done
+[9922] GESTURE E5-move-left-8B hdrmouse8 dx=-8 dy=0 frames=30 gap=8 mt=1
+[10162] GESTURE E5-move-left-8B done
+[11662] AUTO-E sequence done

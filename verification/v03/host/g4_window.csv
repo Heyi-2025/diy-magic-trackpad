@@ -1,0 +1,11 @@
+START t0=1797350169.534
+0.000,SIG,n=4,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1441x901;访达|最近使用|L0|920x436;系统设置|输入监控|L0|740x625;BetterDisplay||L0|1x1
+0.000,TICK,front=WorkApp
+1.057,SIG,n=4,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1368x857;访达|最近使用|L0|874x415;系统设置|输入监控|L0|703x594;BetterDisplay||L0|1x1
+1.057,TICK,front=WorkApp
+1.267,SIG,n=4,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1245x779;访达|最近使用|L0|795x378;系统设置|输入监控|L0|640x540;BetterDisplay||L0|1x1
+1.473,SIG,n=4,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1317x825;访达|最近使用|L0|842x399;系统设置|输入监控|L0|677x572;BetterDisplay||L0|1x1
+1.678,SIG,n=4,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1438x900;访达|最近使用|L0|919x436;系统设置|输入监控|L0|740x624;BetterDisplay||L0|1x1
+1.882,SIG,n=4,Window Server|StatusIndicator|L2147483630|28x28;Window Server|StatusIndicator|L2147483630|28x28;Window Server|Menubar|L24|1920x30;WorkApp|WorkApp|L0|1441x901;访达|最近使用|L0|920x436;系统设置|输入监控|L0|740x625;BetterDisplay||L0|1x1
+2.083,TICK,front=WorkApp
+3.109,TICK,front=WorkApp
