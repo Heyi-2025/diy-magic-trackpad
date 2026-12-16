@@ -1,0 +1,10 @@
+# V0.2 触控识别验证工程（ESP32-S3-N16R8）
+# HID 接口数 = 2：0=Trackpad（Apple MT2 协议），1=Actuator
+CONFIG_TINYUSB_HID_COUNT=2
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+# 调试日志走 UART0（COM 口），保持默认；主要是为了不进下载模式也能看 log。
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# 2026-12-16: tick 100Hz -> 1000Hz。100Hz 下 vTaskDelay(4ms) 实际 = 1 tick = 10ms，
+# 手势"4ms 节奏"和 send_wire 的 vTaskDelay(1) 全被拉成 10ms；改成 1ms tick 才能出 4ms 节奏。
+CONFIG_FREERTOS_HZ=1000
