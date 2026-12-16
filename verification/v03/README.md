@@ -56,7 +56,7 @@
 ## 4. 复现命令
 
 ```bash
-source esp-env.sh
+. "$IDF_PATH/export.sh"
 # 编译+免按键烧录（约 5s）；烧录后等 14s 让 AUTO-V3 跑完
 tools/mt2_update.sh
 
@@ -141,7 +141,7 @@ $PY tools/mt2_log.py                    # 每次推进打印 SLOW begin/move/hol
 
 ```bash
 # 1) 编译 + 免按键烧录（设备回到 Magic Trackpad，等约 4s 出现 SLOW-SWIPE ready）
-source esp-env.sh && (cd firmware/esp32s3_touch_probe && idf.py build) && tools/mt2_update.sh
+. "$IDF_PATH/export.sh" && (cd firmware/esp32s3_touch_probe && idf.py build) && tools/mt2_update.sh
 
 # 2) 看 BOOT 演示：直接按板子 BOOT 键（每按一次等动作走完再按，日志可核对）
 tools/.venv-hid/bin/python tools/mt2_log.py
