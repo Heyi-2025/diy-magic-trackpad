@@ -230,3 +230,58 @@ $PY tools/mt2_cmd.py slowmode side    # 手动切回横向
 - 固件沿革：V0.3b 横向 → V0.3c 加入纵向；当前源码见 `firmware/esp32s3_touch_probe/main/touch_probe_main.c`，命令工具 `tools/mt2_cmd.py`（`slowmode` 与 `slow ... up|down`）。
 
 ---
+
+## 9. V0.3d BOOT 长按连续慢滑（2026-12-16 00:44–00:57，当前固件）
+
+用户反馈 V0.3c 的 13 步分段“感觉没啥问题”，要求做一个更连贯的：**长按 BOOT 持续增加，松手直接抬手离开触摸板**（用户明确选择“松手=直接抬手结束”，速度选“中速 ~8 秒到 100%”）。BOOT 行为由 13 步分段改为**长按连续慢滑**；主机 `slow <pct>` 分段保持接口保留（精确停在任意百分比用）。
+
+### 9.1 固件与命令改动
+
+- BOOT 按下沿调用 `slow_cont_start()`：落指 2 帧 START → ACTIVE，从 0% 开始；按住期间 `probe_task` 每轮（~10ms）调 `slow_cont_tick()`，按经过时间线性计算 `pos = from + (to-from)*elapsed/8000`、`pct = elapsed*100/8000`，每帧带真实 dt 时间戳（纵向约 3–4 单位/10ms，~100Hz 平滑推进），25/50/75% 打里程碑日志 `SLOW cont N% pos=…`。
+- 到 100%（elapsed ≥ 8000ms）：终点再发 12 帧（~120ms）→ `slow_end("complete", true)` 自动抬手；纵向完成后 `s_slow_mode` 自动回 side（横向 `next_dir` 不变）。
+- 中途松开 BOOT（下降沿）：`slow_cont_end()` 立即抬手（虚拟三指离开触摸板），系统按阈值判定；`pct >= SLOW_COMMIT_PCT_V(58)`（纵向）/ `SLOW_COMMIT_PCT_H(62)`（横向）视为完成 → 纵向切回 side、横向翻转 `next_dir`；否则 flip=false：纵向留在 up 模式可立即再长按重试，横向方向不变。日志 `SLOW cont lift pct=… need=…%`、`SLOW end (lift) …`。
+- 删除旧 13 步 `slow_boot_step` / `SLOW_BOOT_STEPS` / `s_slow_boot_idx`。
+- 新增主机模拟长按 Feature `0xE1` mode=6：`[0xE1,0x06,1]` 按下 / `[0xE1,0x06,0]` 松开，与实体 BOOT 走同一 `slow_cont_start/tick/end` 路径；`mt2_cmd.py hold <ms|press|release>`（`hold 6000` = 按住 6s 后松开，≈75%）。上电提示改为 `SLOW-CONT firmware ready: hold BOOT=continuous slow swipe 0-100% in 8000ms, release=lift; host 'mt2_cmd.py hold <ms>'`。
+
+### 9.2 实测（`verification/v03/cont/`，主机 `hold` 同一路径，屏幕 1920×1080）
+
+| 测试 | 模式/方向 | 按住 | 松手 pct | 手势事件 | 结果 |
+|---|---|---|---|---|---|
+| c1 | V/U（up） | 2600ms | 32% | f110=23，phase 1→2→8，\|f135\|max=0.2541 | 回弹取消，留在主桌面；日志 `mode=up next=U`（留在 up 可重试） |
+| c2 | V/U（up） | 5000ms | 62% | phase 1→2→4，\|f135\|max=0.5415 | 打开调度中心并停留；日志 `mode=side next=L` |
+| c3 | V/U（up） | 8600ms | 100% 自动完成 | phase 1→2→4，\|f135\|max=0.9102 | 25/50/75/100% 出现在按住后 2.0/4.0/6.0/8.1s；100% 后 120ms 自动抬手，调度中心停留 |
+| c4a | H/L（side） | 3000ms | 37% | phase 1→2→8，\|f135\|max=0.2672 | 空间预览回弹，方向仍 L |
+| c4b | H/L（side） | 7000ms | 87% | phase 1→2→4，\|f135\|max=0.7072 | 切到右侧全屏空间，next=R |
+| c4c | H/R（side） | 7000ms | 87% | phase 1→2→4，\|f135\|max=-0.7054 | 切回主桌面，next=L |
+
+- 进度与时间线性：c2 5000ms→62%；c3 里程碑 2.0/4.0/6.0/8.1s 对应 25/50/75/100%；c4b/c4c 7000ms→87%。
+- 阈值沿用第 7/8 节（|f135|≈0.5）：纵向 ≥58% 打开、<58% 回弹（c1 32% / c2 62%）；横向 ≥62% 切换、<62% 回弹（c4a 37% / c4b、c4c 87%）。
+- 手势连续：按住期间持续 phase 1→2（~100Hz 中间帧），松手一次 phase 8（取消）或 phase 4（完成），无中途掉手势；当时截帧可见 33% 左右窗口缩小、四周露出桌面，62% 为完整调度中心（窗口铺开 + 顶部空间缩略图）。
+- 存档：每组测试的命令输出 `c*_cmd.txt` 与手势事件 `c*_gesture.csv` 均已公开（共 12 个文件，见 9.3）。
+
+### 9.3 文件索引与固件状态
+
+- `verification/v03/cont/`：6 组测试（c1、c2、c3、c4a、c4b、c4c），每组 `c*_cmd.txt`（触发命令输出）+ `c*_gesture.csv`（手势事件）。
+- 截图：`c1_late.png`、`c2_after.png`、`c4b_after.png`、`c4c_after.png` 4 张关键帧因含桌面与其它应用内容未随仓库公开。
+- 固件：`firmware/esp32s3_touch_probe/main/touch_probe_main.c`（`slow_cont_start/tick/end`、`SLOW_CONT_TOTAL_MS=8000`、`SLOW_COMMIT_PCT_V/H=58/62`）；工具 `tools/mt2_cmd.py hold`。
+
+### 9.4 用户验收（2026-12-16 00:58）
+
+用户亲自长按 BOOT 复测后反馈“我感觉没啥问题了”。设备日志（`tools/mt2_log.py` 00:58 读取）：
+
+- BOOT #1 纵向 U 长按至 100% 自动完成 → 调度中心打开并停留，`mode=side next=L`（自动回横向）；
+- BOOT #2/#3/#4 横向 L 短按 2%/19%/19% 松手 → 均回弹，未切空间，方向仍 L；
+- BOOT #5 横向 L 86% 松手 → 切到右侧全屏空间，`next=R`；
+- BOOT #6 横向 R 23% 松手 → 回弹，方向仍 R；
+- BOOT #7 横向 R 100% 自动完成 → 回到主桌面，`next=L`。
+
+## 10. V0.3 阶段验收结论与下一步（2026-12-16 00:58）
+
+- **V0.3 全部通过**：V0.2（光标移动/滚动/左键点击）+ V0.3a（双指捏合放大缩小、三指横滑、四指上滑半程预览/满程调度中心）+ V0.3b/c（分段慢滑，用户亲测通过）+ V0.3d（BOOT 长按连续慢滑，用户亲测通过）。
+- **ESP32 输出侧跑通**：ESP32-S3-N16R8 原生 USB 枚举为 05AC:0265，macOS `AppleMultitouchTrackpadHIDEventDriver` 接管，合成触摸帧被解析为真实光标/滚动/点击/多指手势；主机 Feature 0xE1 命令、免按键烧录（~5s）均可用。当前固件所有输入为内部合成，**尚未接真实传感器**。
+- **下一步（等配件到货）**：① 真实触控传感器驱动（原始帧读出 → 坐标/压力映射 → 喂给现有 `gfinger`/HID 上报管线，USB 层不改）；② Force click 压感 + Actuator 0x53 反馈；③ 双指旋转、三指拖移、滚动惯性等增强；④ 可选：定位“phase 4 偶发未切换”。
+
+## 11. 代码清理与固件定稿（2026-12-16 01:16）
+
+- **代码**：`firmware/esp32s3_touch_probe/main/touch_probe_main.c` 由 1279 行减到 1000 行，删除未使用的旧 V0.2 实验代码——单指 21 字节报告路径（`put_touch_attr/put_touch/build_report1`、`run_swipe1_ex/run_swipe1/run_swipe1_drag`、`run_interleave`）、鼠标兼容/相对位移实验（`run_click`、`run_hdrmouse8`、`run_hdrmouse`、`run_mouse_fallback`）、30 字节模板滚动路径（`patch_tpl_y`、`run_scroll2_ex/run_scroll2`、`TPL_NONE/APPROACH/TOUCH/RELEASE`、`TPL_TOUCH_BT2`、`ATTR_*`）；仅保留空闲心跳用的 `TPL_GONE`（`send_gone_frame()`）。头注释与启动日志更新为 V0.3d，`auto_done` 改名 `ready_logged`。
+- **编译**：干净配置 `idf.py build` **0 警告 0 错误**，bin 208,000 字节（0x32c80）；设备重启后仍枚举为 05AC:0265，启动日志 `SLOW-CONT firmware ready`；主机命令冒烟 `mt2_cmd.py gesture 3` 正常（日志 `REQ gesture #3 start/done`，功能不变）。

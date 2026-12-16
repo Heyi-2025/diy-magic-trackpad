@@ -1,22 +1,19 @@
 /*
- * V0.2 触控识别验证固件：ESP32-S3 模拟 Apple Magic Trackpad 2 (USB, 05AC:0265)
+ * V0.3d 触控/手势验证固件：ESP32-S3 模拟 Apple Magic Trackpad 2 (USB, 05AC:0265)
  *
- * 目的：研究 macOS 对多触点 HID 报告的匹配。做法是逐字节复刻真实 MT2 的
- * USB 身份 + Trackpad 报告描述符 + Actuator 接口 + Apple 私有 Feature 报告，
- * 观察 AppleMultitouchTrackpadHIDEventDriver 是否接管，以及合成触摸能否产生实际动作。
- *
- * 参考资料：开源项目 bt2usb（timothyb89/bt2usb）的 mt2.rs 与项目笔记
- * （真实 MT2 抓包得到的描述符、模板、Feature 数据）。
+ * 做法：逐字节复刻真实 MT2 的 USB 身份 + Trackpad 报告描述符 + Actuator 接口 +
+ * Apple 私有 Feature 报告，由 macOS 的 AppleMultitouchTrackpadHIDEventDriver 接管；
+ * 固件内部合成多指触摸帧（12 字节头 + 9*N 字节触点，报告 ID 0x02），驱动产生真实手势。
  *
  * 行为：
  *  - 上电枚举为 "Apple Inc. Magic Trackpad"（VID 05AC / PID 0265 / bcdDevice 0871）
- *  - 接口 0：HID Trackpad（报告描述符 110 字节，与真实 MT2 接口 1 相同）
- *  - 接口 1：HID Actuator（报告描述符 38 字节，OUT 报告 0x53 仅记录）
- *  - 等 macOS 发 SET Feature(0x02)={0x01} 进入多触点模式后 1 秒，自动做一次
- *    单指右滑（合成触摸应移动光标）。之后每按一次 BOOT 键依次：
- *    #1 单指右滑、#2 双指上下滚、#3 单指左滑。未进入多触点模式时按 BOOT 走鼠标兼容报告。
- *  - 调试日志可通过 HID Feature 0xEE 读回（先 SET 0xEF 写 2 字节偏移，再 GET 0xEE）。
- *    用 tools/mt2_log.py 读取。
+ *  - 接口 0：HID Trackpad（报告描述符 110 字节）；接口 1：HID Actuator（OUT 0x53 仅记录）
+ *  - 上电不自动跑手势；按住 BOOT 触发连续慢滑（0→100% 用时 8000ms），松手立即抬手，
+ *    由系统按阈值判定（纵向 ≥58% 打开调度中心并停留、横向 ≥62% 切换空间），
+ *    到 100% 停 120ms 自动完成；方向自动交替，纵向完成一轮后自动回横向模式
+ *  - 主机 Feature 0xE1 命令：mode 1=下载模式 2=重启 3=触发旧 6 手势 N 4=分段慢滑(百分比,方向)
+ *    5=切换慢滑轴模式(side/up) 6=模拟 BOOT 长按
+ *  - 调试日志通过 HID Feature 0xEE 读回（先 SET 0xEF 写偏移，再 GET 0xEE），用 tools/mt2_log.py 读取
  */
 #include <stdio.h>
 #include <string.h>
@@ -156,9 +153,12 @@ static volatile int s_req_action;
  * s_slow_req: 1..100 步进, 101 释放, 102 取消, 0=无请求 */
 static volatile int s_slow_req;
 static volatile int s_slow_dir_req;
-/* 2026-12-16: BOOT 分段慢速手势的轴模式：0=横向三指切空间(默认)，1=纵向三指上滑(调度中心)。
- * 主机命令 Feature 0xE1 mode=5 切换；纵向一轮完成后自动回到 0。 */
+/* 2026-12-16: BOOT 慢速手势的轴模式：0=横向三指切空间(默认)，1=纵向三指上滑(调度中心)。
+ * 主机命令 Feature 0xE1 mode=5 切换；纵向完成后自动回到 0。 */
 static volatile int s_slow_mode;
+/* 2026-12-16 V0.3d: 主机模拟 BOOT 长按（Feature 0xE1 mode=6，buffer[1]=1 按下 / 0 松开），
+ * 走与实体 BOOT 完全相同的连续慢滑路径，供自动化测试；0=无请求 1=按下 2=松开 */
+static volatile int s_cont_sim_req;
 
 /* ---------------- TinyUSB HID 回调 ---------------- */
 uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance)
@@ -254,6 +254,10 @@ static void handle_host_cmd(uint8_t const *buffer, uint16_t bufsize)
         int m = (bufsize >= 2) ? buffer[1] : 0;
         s_slow_mode = (m == 1) ? 1 : 0;
         dbg("REQ slowmode=%d (%s)", s_slow_mode, s_slow_mode ? "up" : "side");
+    } else if (mode == 6) {
+        int op = (bufsize >= 2) ? buffer[1] : 0;
+        s_cont_sim_req = (op == 1) ? 1 : 2;
+        dbg("REQ slowcont=%s", s_cont_sim_req == 1 ? "press" : "release");
     } else {
         s_reboot_req = mode;
         dbg("REQ reboot mode=%d", s_reboot_req);
@@ -357,24 +361,7 @@ void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id, hid_report_type_
     }
 }
 
-/* ---------------- 真实 MT2 触摸报告模板（30 字节含报告 ID 0x02） ---------------- */
-static const uint8_t TPL_NONE[30] = {
-    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x31, 0x5c, 0x29, 0x88, 0x9b, 0x5b, 0xb6, 0x23,
-    0x53, 0x7e, 0x18, 0x0d, 0x25, 0xbe, 0xff, 0xc7, 0x23, 0x6c, 0x87, 0x12, 0x0d, 0x28,
-};
-static const uint8_t TPL_APPROACH[30] = {
-    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x31, 0xb4, 0x29, 0x88, 0xa5, 0x5b, 0xbb, 0x6b,
-    0x5a, 0x83, 0x1a, 0x10, 0x85, 0xc2, 0x3f, 0xcf, 0x6f, 0x6e, 0x87, 0x15, 0x0e, 0x88,
-};
-static const uint8_t TPL_TOUCH[30] = {
-    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x31, 0x0c, 0x2a, 0x88, 0xaf, 0xdb, 0xc0, 0x8b,
-    0x62, 0x89, 0x1b, 0x15, 0x85, 0xda, 0xff, 0xc0, 0x8b, 0x62, 0x89, 0x1b, 0x15, 0x08,
-};
-static const uint8_t TPL_RELEASE[30] = {
-    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x31, 0x00, 0x00, 0x88,
-    0xaf, 0xdb, 0x00, 0xc0, 0x40, 0x50, 0x10, 0x03, 0x85,
-    0xda, 0xff, 0x00, 0xc0, 0x40, 0x50, 0x10, 0x03, 0x08,
-};
+/* ---------------- 空闲心跳帧（真实 MT2 抓包的空触摸状态报告，30 字节含 ID 0x02） ---------------- */
 static const uint8_t TPL_GONE[30] = {
     0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x31, 0x00, 0x00, 0x88,
     0xaf, 0xdb, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x85,
@@ -382,47 +369,6 @@ static const uint8_t TPL_GONE[30] = {
 };
 
 static uint16_t s_ts = 10000;
-
-/* 触摸点属性字节(取自真机模板对应状态) */
-static const uint8_t ATTR_TOUCH[4] = {0x62, 0x89, 0x1B, 0x15};
-static const uint8_t ATTR_APPROACH[4] = {0x5A, 0x83, 0x1A, 0x10};
-static const uint8_t ATTR_RELEASE[4] = {0x40, 0x50, 0x10, 0x03};
-static const uint8_t ATTR_NONE[4] = {0x00, 0x00, 0x00, 0x00};
-
-static void put_touch_attr(uint8_t *t, uint8_t id, int16_t x, int16_t y, uint8_t state, const uint8_t attrs[4])
-{
-    uint16_t xr = (uint16_t)x & 0x1FFF;
-    uint16_t yr = (uint16_t)(-(int32_t)y) & 0x1FFF;
-    t[0] = (uint8_t)(xr & 0xFF);
-    t[1] = (uint8_t)(((xr >> 8) & 0x1F) | ((yr & 0x07) << 5));
-    t[2] = (uint8_t)((yr >> 3) & 0xFF);
-    t[3] = (uint8_t)((state & 0xC0) | ((yr >> 11) & 0x03));
-    t[4] = attrs[0];
-    t[5] = attrs[1];
-    t[6] = attrs[2];
-    t[7] = attrs[3];
-    t[8] = (uint8_t)((id & 0x0F) | 0x80); // orientation = 0
-}
-
-static void put_touch(uint8_t *t, uint8_t id, int16_t x, int16_t y, uint8_t state)
-{
-    put_touch_attr(t, id, x, y, state, ATTR_TOUCH);
-}
-
-/* 单指报告(21 字节 = 12 头 + 1×9 槽)。state=0x00 时头 byte7 置 0 表示手指已离开。 */
-static int build_report1(uint8_t *out, uint8_t id, int16_t x, int16_t y, uint8_t state, const uint8_t attrs[4])
-{
-    memset(out, 0, 21);
-    out[0] = 0x02;
-    out[7] = (state != 0x00) ? 0x01 : 0x00;
-    out[8] = 0x31;
-    out[9] = (uint8_t)(s_ts & 0xFF);
-    out[10] = (uint8_t)(s_ts >> 8);
-    out[11] = 0x88;
-    s_ts = (uint16_t)(s_ts + 32);
-    put_touch_attr(out + 12, id, x, y, state, attrs);
-    return 21;
-}
 
 static bool send_wire(const uint8_t *wire, int len)
 {
@@ -438,222 +384,17 @@ static bool send_wire(const uint8_t *wire, int len)
 
 static void delay_ms(int ms) { vTaskDelay(pdMS_TO_TICKS(ms)); }
 
-/* 2026-12-15 修正: 模板帧(NONE/APPROACH/GONE)也必须写单调时间戳。
- * 之前模板直接发抓包里的固定值，GONE 更是 0x0000，时间戳倒退后 macOS 驱动
- * 会把后续手势全部忽略(实测: 第1次 BOOT 有效，之后 3 次全部无反应)。 */
-static void send_tpl(const uint8_t *tpl)
+/* 2026-12-15 修正: 模板帧也必须写单调时间戳。之前直接发抓包里的固定值
+ * (GONE 为 0x0000)，时间戳倒退后 macOS 驱动会把后续手势全部忽略
+ * (实测: 第 1 次 BOOT 有效，之后全部无反应)。 */
+static void send_gone_frame(void)
 {
     uint8_t r[30];
-    memcpy(r, tpl, 30);
+    memcpy(r, TPL_GONE, 30);
     r[9] = (uint8_t)(s_ts & 0xFF);
     r[10] = (uint8_t)(s_ts >> 8);
     s_ts = (uint16_t)(s_ts + 32);
     send_wire(r, 30);
-}
-
-/* 单指滑动：from_x → to_x，y 固定。gap_ms = 每帧间隔。
- * 全程 21 字节纯单指报告，状态依次 APPROACH(0x40) → CONTACT(0x80)×N → RELEASE(0xC0) → 离开。
- * 2026-12-16 修正: 不再用 30 字节双指 NONE/APPROACH 模板开头 —— 驱动会先进入双指
- * 手势状态, 之后即便只剩一根手指也不会再移动光标(真机 macOS 同样如此)；且每帧的
- * 手指数必须与报告长度(12+9N)一致。 */
-static void run_swipe1_ex(const char *name, int16_t from_x, int16_t to_x, int gap_ms, int hdr_dx)
-{
-    dbg("GESTURE %s mt=%d x:%d->%d gap=%d hdr_dx=%d", name, s_mt_enabled, from_x, to_x, gap_ms, hdr_dx);
-    const int steps = 100;
-    int16_t x = from_x, y = 0;
-    const uint8_t id = 5;
-    uint8_t rep[21];
-
-    build_report1(rep, id, x, y, 0x40, ATTR_APPROACH);
-    send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    build_report1(rep, id, x, y, 0x80, ATTR_TOUCH);
-    send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-
-    for (int i = 0; i < steps; i++) {
-        build_report1(rep, id, x, y, 0x80, ATTR_TOUCH);
-        if (hdr_dx) rep[2] = (uint8_t)(int8_t)hdr_dx;
-        send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-        x = (int16_t)(x + (to_x - from_x) / steps);
-    }
-    for (int i = 0; i < 8; i++) { // hold: establish zero velocity
-        build_report1(rep, id, x, y, 0x80, ATTR_TOUCH);
-        if (hdr_dx) rep[2] = (uint8_t)(int8_t)hdr_dx;
-        send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    }
-    for (int i = 0; i < 2; i++) {
-        build_report1(rep, id, x, y, 0xC0, ATTR_RELEASE);
-        send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    }
-    build_report1(rep, id, x, y, 0x00, ATTR_NONE);
-    send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    dbg("GESTURE %s done", name);
-}
-
-static void run_swipe1(const char *name, int16_t from_x, int16_t to_x)
-{
-    run_swipe1_ex(name, from_x, to_x, 10, 0);
-}
-
-/* 实验 D2: 单指触摸期间把报告头 byte[1] 的按键位(click)置 1, 看按下状态是否让驱动走指针/拖拽路径 */
-static void run_swipe1_drag(const char *name, int16_t from_x, int16_t to_x, int gap_ms)
-{
-    dbg("GESTURE %s drag mt=%d x:%d->%d gap=%d", name, s_mt_enabled, from_x, to_x, gap_ms);
-    const int steps = 100;
-    int16_t x = from_x, y = 0;
-    const uint8_t id = 5;
-    uint8_t rep[21];
-    build_report1(rep, id, x, y, 0x40, ATTR_APPROACH); rep[1] = 1;
-    send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    build_report1(rep, id, x, y, 0x80, ATTR_TOUCH); rep[1] = 1;
-    send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    for (int i = 0; i < steps; i++) {
-        build_report1(rep, id, x, y, 0x80, ATTR_TOUCH); rep[1] = 1;
-        send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-        x = (int16_t)(x + (to_x - from_x) / steps);
-    }
-    for (int i = 0; i < 8; i++) {
-        build_report1(rep, id, x, y, 0x80, ATTR_TOUCH); rep[1] = 1;
-        send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    }
-    for (int i = 0; i < 2; i++) {
-        build_report1(rep, id, x, y, 0xC0, ATTR_RELEASE); rep[1] = 1;
-        send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    }
-    build_report1(rep, id, x, y, 0x00, ATTR_NONE);
-    send_wire(rep, sizeof(rep)); delay_ms(gap_ms);
-    dbg("GESTURE %s done", name);
-}
-
-/* 实验 D3: 触摸帧(21B) 与 8 字节 Mouse collection 相对位移帧交替发送 */
-static void run_interleave(const char *name, int16_t from_x, int16_t to_x, int8_t dx, int pairs)
-{
-    dbg("GESTURE %s interleave mt=%d x:%d->%d dx=%d pairs=%d", name, s_mt_enabled, from_x, to_x, dx, pairs);
-    int16_t x = from_x, y = 0;
-    const uint8_t id = 5;
-    uint8_t rep[21];
-    build_report1(rep, id, x, y, 0x40, ATTR_APPROACH);
-    send_wire(rep, sizeof(rep)); delay_ms(4);
-    for (int i = 0; i < pairs; i++) {
-        build_report1(rep, id, x, y, 0x80, ATTR_TOUCH);
-        send_wire(rep, sizeof(rep)); delay_ms(4);
-        uint8_t m[8] = {0x02, 0x00, (uint8_t)dx, 0x00, 0x00, 0x00, 0x00, 0x00};
-        send_wire(m, sizeof(m)); delay_ms(4);
-        x = (int16_t)(x + (to_x - from_x) / pairs);
-    }
-    build_report1(rep, id, x, y, 0xC0, ATTR_RELEASE);
-    send_wire(rep, sizeof(rep)); delay_ms(4);
-    build_report1(rep, id, x, y, 0x00, ATTR_NONE);
-    send_wire(rep, sizeof(rep)); delay_ms(4);
-    dbg("GESTURE %s done", name);
-}
-
-/* 实验 E: 用 8 字节 Mouse collection 报告做一次左键单击(byte[1] bit0=1 按下 -> 0 抬起) */
-static void run_click(const char *name)
-{
-    dbg("GESTURE %s click mt=%d", name, s_mt_enabled);
-    for (int i = 0; i < 3; i++) {
-        uint8_t r[8] = {0x02, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-        send_wire(r, sizeof(r));
-        delay_ms(8);
-    }
-    for (int i = 0; i < 3; i++) {
-        uint8_t r[8] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-        send_wire(r, sizeof(r));
-        delay_ms(8);
-    }
-    dbg("GESTURE %s done", name);
-}
-
-/* 实验 C: 纯 Mouse collection 报告(8 字节 = ID 0x02 + 7 字节鼠标报告:
- * byte1=buttons, byte2=relX, byte3=relY, byte4..7 padding)，不发触摸槽。
- * 描述符里 Report ID 0x02 的 Mouse collection 正是这个布局。 */
-static void run_hdrmouse8(const char *name, int8_t dx, int8_t dy, int frames, int gap_ms)
-{
-    dbg("GESTURE %s hdrmouse8 dx=%d dy=%d frames=%d gap=%d mt=%d", name, dx, dy, frames, gap_ms, s_mt_enabled);
-    for (int i = 0; i < frames; i++) {
-        uint8_t r[8] = {0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-        r[2] = (uint8_t)dx;
-        r[3] = (uint8_t)dy;
-        send_wire(r, sizeof(r));
-        delay_ms(gap_ms);
-    }
-    dbg("GESTURE %s done", name);
-}
-
-/* 实验 A1: 只在报告头 byte[2..3] 写相对位移(标准鼠标字段)，不发送任何手指数据。
- * bt2usb 笔记提到早期版本就是靠这两个字节让 macOS 光标移动的，验证当前系统是否仍吃。 */
-static void run_hdrmouse(const char *name, int8_t dx, int8_t dy, int frames, int gap_ms)
-{
-    dbg("GESTURE %s hdrmouse dx=%d dy=%d frames=%d gap=%d mt=%d", name, dx, dy, frames, gap_ms, s_mt_enabled);
-    for (int i = 0; i < frames; i++) {
-        uint8_t r[30];
-        memcpy(r, TPL_GONE, 30);
-        r[1] = 0;
-        r[2] = (uint8_t)dx;
-        r[3] = (uint8_t)dy;
-        r[9] = (uint8_t)(s_ts & 0xFF);
-        r[10] = (uint8_t)(s_ts >> 8);
-        s_ts = (uint16_t)(s_ts + 32);
-        send_wire(r, 30);
-        delay_ms(gap_ms);
-    }
-    dbg("GESTURE %s done", name);
-}
-
-/* 双指上下滚动：直接复用真实 MT2 模板，只改时间戳与 Y */
-static void patch_tpl_y(uint8_t *r, int16_t y)
-{
-    r[9] = (uint8_t)(s_ts & 0xFF);
-    r[10] = (uint8_t)(s_ts >> 8);
-    s_ts = (uint16_t)(s_ts + 32);
-    for (int f = 0; f < 2; f++) {
-        uint8_t *t = r + 12 + 9 * f;
-        int32_t ny = (-(int32_t)y) & 0x1FFF;
-        t[1] = (uint8_t)((t[1] & 0x1F) | ((ny & 0x07) << 5));
-        t[2] = (uint8_t)((ny >> 3) & 0xFF);
-        t[3] = (uint8_t)((t[3] & 0xFC) | ((ny >> 11) & 0x03));
-    }
-}
-
-/* bt2usb 工程里 TEMPLATE_TOUCH 的第 2 指属性字节(与我们抓包的模板略有不同) */
-static const uint8_t TPL_TOUCH_BT2[30] = {
-    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x31, 0x0c, 0x2a, 0x88, 0xaf, 0xdb, 0xc0, 0x8b,
-    0x62, 0x89, 0x1b, 0x15, 0x85, 0xda, 0xff, 0xd6, 0x8f, 0x75, 0x80, 0x16, 0x12, 0x08,
-};
-
-static void run_scroll2_ex(const char *name, int16_t dy_total, int gap_ms, bool bt2_tpl)
-{
-    dbg("GESTURE %s scroll2 dy=%d gap=%d bt2tpl=%d mt=%d", name, dy_total, gap_ms, bt2_tpl, s_mt_enabled);
-    const uint8_t *tpl_touch = bt2_tpl ? TPL_TOUCH_BT2 : TPL_TOUCH;
-    uint8_t r[30];
-    send_tpl(TPL_NONE); delay_ms(gap_ms);
-    memcpy(r, TPL_APPROACH, 30); patch_tpl_y(r, 0); send_wire(r, 30); delay_ms(gap_ms);
-
-    const int steps = 50;
-    int16_t y = 0;
-    for (int i = 0; i < steps; i++) {
-        y = (int16_t)(y + dy_total / steps);
-        memcpy(r, tpl_touch, 30);
-        patch_tpl_y(r, y);
-        send_wire(r, 30); delay_ms(gap_ms);
-    }
-    for (int i = 0; i < 8; i++) {
-        memcpy(r, tpl_touch, 30);
-        patch_tpl_y(r, y);
-        send_wire(r, 30); delay_ms(gap_ms);
-    }
-    for (int i = 0; i < 2; i++) {
-        memcpy(r, TPL_RELEASE, 30);
-        patch_tpl_y(r, y);
-        send_wire(r, 30); delay_ms(gap_ms);
-    }
-    send_tpl(TPL_GONE); delay_ms(gap_ms);
-    dbg("GESTURE %s done", name);
-}
-
-static void run_scroll2(int16_t dy_total)
-{
-    run_scroll2_ex("scroll2", dy_total, 8, false);
 }
 
 /* ================= V0.3 手势轨迹（捏合 / 三指四指轻扫） =================
@@ -820,8 +561,11 @@ static void gesture_slide_n(const char *name, int n, int vertical, int16_t from,
 #define SLOW_BASE_GAP 1200
 #define SLOW_IDLE_TIMEOUT_MS 20000
 #define SLOW_UNITS_PER_STEP 8
-
-static const uint8_t SLOW_BOOT_STEPS[] = {10, 15, 25, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100};
+/* V0.3d 长按连续慢滑：按住期间线性推进，0→100% 用时 8000ms；松手立即抬手，
+ * 由系统按阈值判定（实测 100% 对应 |f135|≈0.89，阈值 0.5 ≈ 纵向 56–58%、横向 ~62%）。 */
+#define SLOW_CONT_TOTAL_MS 8000
+#define SLOW_COMMIT_PCT_V 58
+#define SLOW_COMMIT_PCT_H 62
 
 typedef struct {
     bool active;              // 三指正在接触保持中
@@ -838,7 +582,10 @@ static slow_swipe_t s_slow;
 /* 下一段横向手势方向：默认 -1 = 手指从右向左滑（pos 1600→-1200），屏幕内容左移，露出右侧
  * 的下一个空间（主桌面 → 右侧全屏页面/下一个桌面）；一段完成后自动交替为 +1 返回。 */
 static int s_slow_next_dir = -1;
-static int s_slow_boot_idx;      // BOOT 分段索引
+static bool s_cont_active;        // BOOT 长按连续慢滑进行中（由实体键或主机模拟按住）
+static TickType_t s_cont_t0;      // 长按开始时刻
+static int s_cont_log_pct;        // 连续慢滑已打印的里程碑个数
+static const int SLOW_CONT_LOG_STEPS[] = {25, 50, 75};
 
 static const char *slow_dir_label(int axis, int dir)
 {
@@ -936,8 +683,8 @@ static void slow_end(const char *why, bool flip)
     int pct = s_slow.pct, axis = s_slow.axis, dir = s_slow.dir;
     gf_lift(s_slow.f, SLOW_N, 0);
     s_slow.active = false;
+    s_cont_active = false;
     s_slow.pct = 0;
-    s_slow_boot_idx = 0;
     if (flip) {
         if (axis == 1) {
             s_slow_mode = 0;
@@ -983,21 +730,82 @@ static void slow_handle_req(int req, int dir_req)
     }
 }
 
-/* BOOT 按键一步：按 SLOW_BOOT_STEPS 表推进；最后一步到 100% 后短暂保持再松开 */
-static void slow_boot_step(void)
+/* ================= V0.3d BOOT 长按连续慢滑 =================
+ * 按下 BOOT：从 0% 开始按时间线性连续推进（8000ms 到 100%），每 ~10ms 一帧平滑移动；
+ *   到 100% 停 ~120ms 后自动抬手完成（纵向完成后 BOOT 模式回到横向）。
+ * 中途松开 BOOT：立即抬手（虚拟三指离开触摸板），系统按松手阈值判定：
+ *   达到阈值按完成处理（纵向切回横向模式/横向切换下一段方向），否则原地取消（纵向留在 up 模式可重试）。
+ * 主机 Feature 0xE1 mode=6 可模拟按下/松开，走同一路径。 */
+static int slow_commit_pct(int axis)
 {
-    const int n_steps = (int)(sizeof(SLOW_BOOT_STEPS) / sizeof(SLOW_BOOT_STEPS[0]));
-    if (!s_slow.active) s_slow_boot_idx = 0;
-    if (s_slow_boot_idx >= n_steps) s_slow_boot_idx = 0;
-    int target = SLOW_BOOT_STEPS[s_slow_boot_idx];
-    bool last = (s_slow_boot_idx == n_steps - 1);
-    s_slow_boot_idx++;
-    dbg("SLOW boot step %d/%d -> %d%%", s_slow_boot_idx, n_steps, target);
-    slow_handle_req(target, 0);
-    if (last) {
+    return axis == 1 ? SLOW_COMMIT_PCT_V : SLOW_COMMIT_PCT_H;
+}
+
+static void slow_begin_auto(void)
+{
+    int axis, dir;
+    if (s_slow_mode == 1) { axis = 1; dir = +1; }
+    else { axis = 0; dir = s_slow_next_dir; }
+    slow_begin(axis, dir);
+}
+
+static void slow_cont_start(void)
+{
+    if (s_slow.active) slow_end("pre-cont-abort", false);
+    slow_begin_auto();
+    s_cont_active = true;
+    s_cont_t0 = xTaskGetTickCount();
+    s_cont_log_pct = 0;
+    dbg("SLOW cont start axis=%s dir=%s total=%dms commit=%d%%",
+        s_slow.axis == 1 ? "V" : "H", slow_dir_label(s_slow.axis, s_slow.dir),
+        SLOW_CONT_TOTAL_MS, slow_commit_pct(s_slow.axis));
+}
+
+/* 按住期间每轮（~10ms）调用：按经过时间线性推进 */
+static void slow_cont_tick(void)
+{
+    TickType_t now = xTaskGetTickCount();
+    int elapsed = (int)((now - s_cont_t0) * portTICK_PERIOD_MS);
+    if (elapsed < 0) elapsed = 0;
+    if (elapsed >= SLOW_CONT_TOTAL_MS) {
+        slow_apply_pos(slow_pos_of_pct(s_slow.axis, s_slow.dir, 100));
+        s_slow.pct = 100;
+        s_slow.last_frame_tick = now;
         for (int i = 0; i < 12; i++) gf_send_ts(s_slow.f, SLOW_N, 10, 0, 80); // 100% 保持 ~120ms
+        dbg("SLOW cont 100%% axis=%s dir=%s pos=%d", s_slow.axis == 1 ? "V" : "H",
+            slow_dir_label(s_slow.axis, s_slow.dir), s_slow.pos);
+        s_cont_active = false;
         slow_end("complete", true);
+        return;
     }
+    int from = slow_pos_of_pct(s_slow.axis, s_slow.dir, 0);
+    int to = slow_pos_of_pct(s_slow.axis, s_slow.dir, 100);
+    int16_t pos = (int16_t)(from + (int)(to - from) * elapsed / SLOW_CONT_TOTAL_MS);
+    int pct = elapsed * 100 / SLOW_CONT_TOTAL_MS;
+    slow_apply_pos(pos);
+    s_slow.pct = pct;
+    int dt_ms = (int)((now - s_slow.last_frame_tick) * portTICK_PERIOD_MS);
+    if (dt_ms < 1) dt_ms = 1;
+    if (dt_ms > 60) dt_ms = 60;
+    gf_send_ts(s_slow.f, SLOW_N, 0, 0, dt_ms * 8);
+    s_slow.last_frame_tick = now;
+    s_slow.last_cmd_tick = now;
+    while (s_cont_log_pct < 3 && pct >= SLOW_CONT_LOG_STEPS[s_cont_log_pct]) {
+        dbg("SLOW cont %d%% pos=%d", SLOW_CONT_LOG_STEPS[s_cont_log_pct], pos);
+        s_cont_log_pct++;
+    }
+}
+
+/* 松手：立即抬手；达到阈值按完成处理，否则取消 */
+static void slow_cont_end(void)
+{
+    if (!s_cont_active) return;
+    int pct = s_slow.pct, axis = s_slow.axis, dir = s_slow.dir;
+    int commit = slow_commit_pct(axis);
+    s_cont_active = false;
+    dbg("SLOW cont lift pct=%d axis=%s dir=%s need=%d%%", pct, axis == 1 ? "V" : "H",
+        slow_dir_label(axis, dir), commit);
+    slow_end("lift", pct >= commit);
 }
 
 /* 按编号执行 6 个演示手势(0..5)，BOOT 键和主机命令(Feature 0xE1 mode=3)共用 */
@@ -1014,30 +822,17 @@ static void run_gesture_action(const char *prefix, int which)
     }
 }
 
-/* 未进入多触点模式时的兼容鼠标报告（报告 ID 0x02，7 字节） */
-static void run_mouse_fallback(void)
-{
-    dbg("MOUSE fallback (MT not enabled)");
-    uint8_t rep[7] = {0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00};
-    for (int i = 0; i < 20; i++) {
-        for (int k = 0; k < 50 && !tud_hid_n_ready(0); k++) vTaskDelay(1);
-        tud_hid_n_report(0, 0x02, rep, sizeof(rep));
-        delay_ms(20);
-    }
-    dbg("MOUSE fallback done");
-}
-
 /* ---------------- 主任务 ---------------- */
 /* 2026-12-15 修正2: 实测发现 macOS 的 AppleMultitouchTrackpadHIDEventDriver 在收到
  * 第一条输入报告前只发 GET F00 然后就停住，SET F01/F02 握手要等设备"开口"才继续；
- * 真实 MT2 以 ReportInterval=8000us(125Hz) 持续上报空闲帧。这里改为空闲时每 20ms
- * 补一帧 GONE 心跳(模拟真实设备的连续数据流)，同时把 MT 启用后的自动测试改成
- * 一组固定脚本(不再依赖按键)，便于一次烧录定位"哪种手势被接受"。 */
+ * 真实 MT2 以 ReportInterval=8000us(125Hz) 持续上报空闲帧。这里在 MT 尚未启用时
+ * 空闲每 20ms 补一帧 GONE 心跳(模拟真实设备的连续数据流)以完成握手；启用后静默。
+ * 上电不再自动跑手势，仅等待 BOOT 长按或主机 Feature 0xE1 命令。 */
 static void probe_task(void *arg)
 {
     (void)arg;
     int boot_count = 0;
-    bool auto_done = false;
+    bool ready_logged = false;
     bool timeout_logged = false;
     bool was_mounted = false;
     bool hb_logged = false;
@@ -1049,13 +844,14 @@ static void probe_task(void *arg)
         if (!mounted) {
             if (was_mounted) dbg("USB unmounted");
             was_mounted = false;
-            auto_done = false;
+            ready_logged = false;
             timeout_logged = false;
             hb_logged = false;
             prev_level = 1;
             s_slow.active = false;
+            s_cont_active = false;
+            s_cont_sim_req = 0;
             s_slow.pct = 0;
-            s_slow_boot_idx = 0;
             s_slow_next_dir = -1;
             delay_ms(50);
             continue;
@@ -1072,15 +868,15 @@ static void probe_task(void *arg)
         TickType_t now = xTaskGetTickCount();
         if (!s_mt_enabled && !s_slow.active && (now - s_last_tx) >= pdMS_TO_TICKS(20)) {
             if (!hb_logged) { hb_logged = true; dbg("HEARTBEAT start (idle GONE frames)"); }
-            send_tpl(TPL_GONE);
+            send_gone_frame();
         }
 
-        if (!auto_done) {
+        if (!ready_logged) {
             if (s_mt_enabled) {
                 TickType_t en_at = s_mt_enabled_at;
                 if ((xTaskGetTickCount() - en_at) > pdMS_TO_TICKS(2500)) {
-                    auto_done = true;
-                    dbg("SLOW-SWIPE firmware ready: BOOT=step 10/15/25/35/40/45/50/55/60/70/80/90/100%, host 'mt2_cmd.py slow N'");
+                    ready_logged = true;
+                    dbg("SLOW-CONT firmware ready: hold BOOT=continuous slow swipe 0-100%% in 8000ms, release=lift; host 'mt2_cmd.py hold <ms>'");
                 }
             } else if (!timeout_logged && (xTaskGetTickCount() - mounted_at) > pdMS_TO_TICKS(20000)) {
                 timeout_logged = true;
@@ -1088,20 +884,43 @@ static void probe_task(void *arg)
             }
         }
 
-        /* 慢速三指：保持接触期间每轮补一帧静止保持帧（~100Hz，时间戳按真实间隔走） */
-        if (s_slow.active && !s_slow_req) {
-            slow_hold_tick();
-        }
-
         int level = gpio_get_level(APP_BUTTON);
-        if (prev_level == 1 && level == 0) {
+        bool boot_pressed = (prev_level == 1 && level == 0);
+        bool boot_released = (prev_level == 0 && level == 1);
+
+        /* BOOT 长按连续慢滑(V0.3d)：按下=从 0 连续推进，松开=立即抬手（系统按阈值判定） */
+        if (boot_pressed) {
             boot_count++;
             dbg("BOOT #%d mt=%d slow=%d", boot_count, s_mt_enabled, (int)s_slow.active);
             if (s_mt_enabled) {
-                slow_boot_step();
+                slow_cont_start();
             } else {
                 dbg("BOOT ignored: MT not enabled yet");
             }
+        }
+        if (boot_released && s_cont_active) {
+            slow_cont_end();
+        }
+        /* 主机模拟长按(Feature 0xE1 mode=6)：与实体 BOOT 同一路径，自动化测试用 */
+        {
+            int sim = s_cont_sim_req;
+            if (sim) {
+                s_cont_sim_req = 0;
+                if (sim == 1) {
+                    if (s_mt_enabled) slow_cont_start();
+                    else dbg("slowcont ignored: MT not enabled yet");
+                } else {
+                    slow_cont_end();
+                }
+            }
+        }
+        /* 连续慢滑按住期间每轮推进（实体 BOOT 或主机模拟按下均走这里） */
+        if (s_cont_active) {
+            slow_cont_tick();
+        }
+        /* 主机分段保持期间，每轮补一帧静止保持帧（~100Hz，时间戳按真实间隔走） */
+        if (s_slow.active && !s_cont_active && !s_slow_req) {
+            slow_hold_tick();
         }
         /* 主机命令：慢速三指分段(Feature 0xE1 mode=4) */
         {
@@ -1109,6 +928,7 @@ static void probe_task(void *arg)
             if (sreq) {
                 int dir_req = s_slow_dir_req;
                 s_slow_req = 0;
+                if (s_cont_active) slow_end("host-abort", false);
                 slow_handle_req(sreq, dir_req);
             }
         }
@@ -1126,7 +946,7 @@ static void probe_task(void *arg)
             }
         }
         /* 慢速三指空闲超时：20s 无推进则原地抬手（系统按当前进度决定回弹/完成） */
-        if (s_slow.active && (xTaskGetTickCount() - s_slow.last_cmd_tick) > pdMS_TO_TICKS(SLOW_IDLE_TIMEOUT_MS)) {
+        if (s_slow.active && !s_cont_active && (xTaskGetTickCount() - s_slow.last_cmd_tick) > pdMS_TO_TICKS(SLOW_IDLE_TIMEOUT_MS)) {
             slow_end("idle-timeout", s_slow.pct >= 50);
         }
         prev_level = level;
@@ -1164,7 +984,7 @@ void app_main(void)
     };
     ESP_ERROR_CHECK(gpio_config(&boot_button_config));
 
-    dbg("BOOT firmware v0.2 mt2-emu");
+    dbg("BOOT firmware v0.3d mt2-emu");
 
     tinyusb_config_t tusb_cfg = TINYUSB_DEFAULT_CONFIG();
     tusb_cfg.descriptor.device = &mt2_device_desc;
