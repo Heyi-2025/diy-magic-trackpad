@@ -35,3 +35,11 @@ samples=… moves=… manhattan_px=… bbox=(x0,y0)-(x1,y1) duration=…s
 | [`run_host_gesture.sh`](run_host_gesture.sh) | 触发第 N 个手势并同时采集手势事件 / 窗口几何 / 截图到 `verification/v03/host/` | `tools/run_host_gesture.sh 4` |
 
 说明：`mt2_*` 脚本里的 Python 依赖 `hid`（示例使用仓库外的虚拟环境 `tools/.venv-hid/`，不提交）；`mt2_update.sh` 通过脚本所在位置自动定位仓库根目录。
+
+## V0.3b–d 已加入（慢速三指）
+
+| 文件 | 用途 | 用法 |
+|---|---|---|
+| [`mt2_cmd.py`](mt2_cmd.py) | 新增 `slow <pct\|release\|reset> [auto\|right\|left\|up\|down]`（分段慢滑：推进到 pct% 并保持接触，`release` 抬手、`reset` 取消）、`slowmode side\|up`（切换 BOOT 慢滑轴：横向切空间 / 纵向三指上滑打开调度中心）、`hold <ms\|press\|release>`（模拟长按 BOOT 连续慢滑：8 s 从 0 到 100%，松开立即抬手） | `tools/.venv-hid/bin/python tools/mt2_cmd.py slow 50 left`<br>`tools/.venv-hid/bin/python tools/mt2_cmd.py slowmode up`<br>`tools/.venv-hid/bin/python tools/mt2_cmd.py hold 6000` |
+
+说明：`slow` / `slowmode` / `hold` 需要固件支持 Feature `0xE1` mode=4/5/6（V0.3b/c/d）。横向新一段默认 `L`（主桌面 → 右侧空间），完成或自动完成后交替；纵向一轮后自动回到 `side`。
