@@ -148,6 +148,14 @@ static volatile int s_reboot_req;
 /* 2026-12-16: 主机直接触发某个手势(Feature 0xE1 mode=3, 第二字节=1..6)，用于受控单步测试，
  * 不依赖 BOOT 按键计数，方便主机端把每个动作与 macOS 响应精确对应起来。 */
 static volatile int s_req_action;
+/* 2026-12-16 V0.3b: 分段慢速三指横滑（慢速拖拽切换空间/全屏页面）。
+ * 主机命令 Feature 0xE1 mode=4: buffer[1]=目标百分比, buffer[2]=方向(0=沿用/自动交替 1=右 2=左)
+ *   pct 1..100 -> 平滑推进到该百分比并保持三指接触(不抬起)
+ *   pct 0      -> 取消(原地抬手)
+ *   pct 101    -> 释放完成(抬手)
+ * s_slow_req: 1..100 步进, 101 释放, 102 取消, 0=无请求 */
+static volatile int s_slow_req;
+static volatile int s_slow_dir_req;
 
 /* ---------------- TinyUSB HID 回调 ---------------- */
 uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance)
@@ -225,6 +233,26 @@ uint16_t tud_hid_get_report_cb(uint8_t instance, uint8_t report_id, hid_report_t
     return 0;
 }
 
+/* 主机命令(Feature 0xE1)统一处理：TinyUSB 已把与 report_id 相同的首字节剥掉，
+ * buffer[0] 是 mode。mode 3=手势(N), mode 4=慢速三指分段(百分比,方向), 其他=重启/下载。 */
+static void handle_host_cmd(uint8_t const *buffer, uint16_t bufsize)
+{
+    uint8_t mode = (bufsize >= 1) ? buffer[0] : 0;
+    if (mode == 3) {
+        s_req_action = (bufsize >= 2) ? buffer[1] : 1;
+        dbg("REQ gesture %d", s_req_action);
+    } else if (mode == 4) {
+        int pct = (bufsize >= 2) ? buffer[1] : 0;
+        int dir = (bufsize >= 3) ? buffer[2] : 0;
+        s_slow_dir_req = dir;
+        s_slow_req = (pct == 0) ? 102 : (pct > 101 ? 101 : pct);
+        dbg("REQ slow pct=%d dir=%d", pct, dir);
+    } else {
+        s_reboot_req = mode;
+        dbg("REQ reboot mode=%d", s_reboot_req);
+    }
+}
+
 void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id, hid_report_type_t report_type,
                            uint8_t const *buffer, uint16_t bufsize)
 {
@@ -288,17 +316,9 @@ void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id, hid_report_type_
                 s_log_off = off;
                 break;
             }
-            case 0xE1: { // 主机命令: 1=下载模式 2=普通重启 3=触发手势(buffer[1]=1..6)
-                uint8_t mode = (bufsize >= 1) ? buffer[0] : 0;
-                if (mode == 3) {
-                    s_req_action = (bufsize >= 2) ? buffer[1] : 1;
-                    dbg("REQ gesture %d", s_req_action);
-                } else {
-                    s_reboot_req = mode;
-                    dbg("REQ reboot mode=%d", s_reboot_req);
-                }
+            case 0xE1: // 主机命令: 1=下载模式 2=普通重启 3=触发手势 4=慢速三指分段
+                handle_host_cmd(buffer, bufsize);
                 break;
-            }
             default:
                 dbg("SET Frem %02X n=%u", report_id, bufsize);
                 break;
@@ -313,15 +333,8 @@ void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id, hid_report_type_
         s_log_off = (bufsize >= 2) ? (buffer[0] | (buffer[1] << 8)) : (bufsize ? buffer[0] : 0);
         return;
     }
-    if (report_type == HID_REPORT_TYPE_FEATURE && report_id == 0xE1) { // 主机命令: 1=下载模式 2=重启 3=触发手势
-        uint8_t mode = (bufsize >= 1) ? buffer[0] : 0;
-        if (mode == 3) {
-            s_req_action = (bufsize >= 2) ? buffer[1] : 1;
-            dbg("REQ gesture %d", s_req_action);
-        } else {
-            s_reboot_req = mode;
-            dbg("REQ reboot mode=%d", s_reboot_req);
-        }
+    if (report_type == HID_REPORT_TYPE_FEATURE && report_id == 0xE1) { // 主机命令
+        handle_host_cmd(buffer, bufsize);
         return;
     }
     if (report_type == HID_REPORT_TYPE_FEATURE && report_id >= 0x21 && report_id <= 0x24) {
@@ -673,8 +686,9 @@ static void gf_put(uint8_t *t, const gfinger_t *f)
     t[8] = (uint8_t)((f->id & 0x0F) | 0x80);
 }
 
-/* 发一帧 n 指报告；gap_ms>0 时按 gap_ms 等待，时间戳按 8 tick/ms 步进（ms<<3） */
-static void gf_send(const gfinger_t *f, int n, int gap_ms, uint8_t button)
+/* 发一帧 n 指报告；gap_ms>0 时按 gap_ms 等待；ts_inc = 下一帧时间戳增量（ms<<3）。
+ * 保持帧（手指不动）按真实经过时间推进时间戳，帧间位移帧按 gap_ms 推进。 */
+static void gf_send_ts(const gfinger_t *f, int n, int gap_ms, uint8_t button, int ts_inc)
 {
     uint8_t rep[64];
     int len = 12 + 9 * n;
@@ -686,10 +700,15 @@ static void gf_send(const gfinger_t *f, int n, int gap_ms, uint8_t button)
     rep[9] = (uint8_t)(s_ts & 0xFF);
     rep[10] = (uint8_t)(s_ts >> 8);
     rep[11] = 0x88;
-    s_ts = (uint16_t)(s_ts + (gap_ms > 0 ? gap_ms * 8 : 32));
+    s_ts = (uint16_t)(s_ts + ts_inc);
     for (int i = 0; i < n; i++) gf_put(rep + 12 + 9 * i, &f[i]);
     send_wire(rep, len);
     if (gap_ms > 0) delay_ms(gap_ms);
+}
+
+static void gf_send(const gfinger_t *f, int n, int gap_ms, uint8_t button)
+{
+    gf_send_ts(f, n, gap_ms, button, gap_ms > 0 ? gap_ms * 8 : 32);
 }
 
 /* 抬手：STOP 帧 → 10ms 重复 → 清首触点 type/state → 10ms 后纯头 → 30 帧空头尾帧（~240ms） */
@@ -777,6 +796,165 @@ static void gesture_slide_n(const char *name, int n, int vertical, int16_t from,
     dbg("GESTURE %s done", name);
 }
 
+/* ================= V0.3b 分段慢速三指横滑 =================
+ * 目的：模拟"三指按住慢慢拖空间切换"的跟手过程，观察系统在哪个进度卡顿。
+ * 与 gesture_slide_n 的区别：每次只把三指从当前位置平滑推到目标进度(百分比)，然后保持
+ * 三指接触不抬起（probe_task 每 ~10ms 补一帧静止保持帧，时间戳按真实经过时间递增），
+ * 等下一次 BOOT/主机命令再继续；到 100% 或收到 release 才抬手。
+ * 进度 p 的位置：x = from + (to-from)*p/100；向右滑 from=-1200→to=+1600，
+ * 向左滑 from=+1600→to=-1200（与 V0.3 已实测有效的满程三指手势同一行程）。
+ */
+#define SLOW_N 3
+#define SLOW_Y (-200)
+#define SLOW_X_R0 (-1200)
+#define SLOW_X_R1 (1600)
+#define SLOW_BASE_GAP 1200
+#define SLOW_IDLE_TIMEOUT_MS 20000
+#define SLOW_UNITS_PER_STEP 8
+
+static const uint8_t SLOW_BOOT_STEPS[] = {10, 15, 25, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100};
+
+typedef struct {
+    bool active;              // 三指正在接触保持中
+    int dir;                  // +1: 手指从左向右；-1: 从右向左
+    int pct;                  // 当前进度 0..100
+    int16_t pos;              // 当前三指整体偏移
+    gfinger_t f[SLOW_N];
+    TickType_t last_cmd_tick;   // 最近一次推进时间（空闲超时用）
+    TickType_t last_frame_tick; // 最近一帧发送时间（保持帧时间戳用）
+} slow_swipe_t;
+
+static slow_swipe_t s_slow;
+/* 下一段手势方向：默认 -1 = 手指从右向左滑（pos 1600→-1200），屏幕内容左移，露出右侧
+ * 的下一个空间（主桌面 → 右侧全屏页面/下一个桌面）；一段完成后自动交替为 +1 返回。 */
+static int s_slow_next_dir = -1;
+static int s_slow_boot_idx;      // BOOT 分段索引
+
+static int16_t slow_pos_of_pct(int dir, int pct)
+{
+    int from = (dir > 0) ? SLOW_X_R0 : SLOW_X_R1;
+    int to = (dir > 0) ? SLOW_X_R1 : SLOW_X_R0;
+    return (int16_t)(from + (to - from) * pct / 100);
+}
+
+static void slow_apply_pos(int16_t pos)
+{
+    for (int i = 0; i < SLOW_N; i++) {
+        s_slow.f[i].x = (int16_t)((i - 1) * SLOW_BASE_GAP + pos);
+        s_slow.f[i].y = SLOW_Y;
+    }
+    s_slow.pos = pos;
+}
+
+/* 开始一段新手势：三指在原点落下（2 帧 START），切到 ACTIVE，等第一次推进 */
+static void slow_begin(int dir)
+{
+    memset(&s_slow, 0, sizeof(s_slow));
+    s_slow.active = true;
+    s_slow.dir = dir;
+    s_slow.pct = 0;
+    for (int i = 0; i < SLOW_N; i++) {
+        s_slow.f[i].type = (uint8_t)(2 + i);
+        s_slow.f[i].state = GF_START;
+        s_slow.f[i].id = (uint8_t)(5 + i);
+    }
+    slow_apply_pos(slow_pos_of_pct(dir, 0));
+    dbg("SLOW begin dir=%s at pos=%d", dir > 0 ? "R" : "L", s_slow.pos);
+    gf_send_ts(s_slow.f, SLOW_N, 8, 0, 64);
+    gf_send_ts(s_slow.f, SLOW_N, 8, 0, 64);
+    for (int i = 0; i < SLOW_N; i++) s_slow.f[i].state = GF_ACTIVE;
+    s_slow.last_frame_tick = xTaskGetTickCount();
+    s_slow.last_cmd_tick = s_slow.last_frame_tick;
+}
+
+/* 从当前进度平滑移动到 target_pct（约 8 单位/帧，8ms 一帧），到位后停留（不抬手） */
+static void slow_move_to(int target_pct)
+{
+    int16_t target_pos = slow_pos_of_pct(s_slow.dir, target_pct);
+    int delta = (int)target_pos - (int)s_slow.pos;
+    int steps = (delta >= 0 ? delta : -delta) / SLOW_UNITS_PER_STEP;
+    if (steps < 4) steps = 4;
+    if (steps > 120) steps = 120;
+    dbg("SLOW move %d%%->%d%% dir=%s pos=%d->%d frames=%d",
+        s_slow.pct, target_pct, s_slow.dir > 0 ? "R" : "L", s_slow.pos, target_pos, steps);
+    int16_t start_pos = s_slow.pos;
+    for (int i = 1; i <= steps; i++) {
+        slow_apply_pos((int16_t)(start_pos + (int)delta * i / steps));
+        gf_send_ts(s_slow.f, SLOW_N, 8, 0, 64);
+    }
+    slow_apply_pos(target_pos);
+    s_slow.pct = target_pct;
+    s_slow.last_frame_tick = xTaskGetTickCount();
+    s_slow.last_cmd_tick = s_slow.last_frame_tick;
+}
+
+/* 静止保持帧：位置/状态不变，时间戳按距上一帧的真实毫秒数推进 */
+static void slow_hold_tick(void)
+{
+    TickType_t now = xTaskGetTickCount();
+    int dt_ms = (int)((now - s_slow.last_frame_tick) * portTICK_PERIOD_MS);
+    if (dt_ms < 1) dt_ms = 1;
+    if (dt_ms > 60) dt_ms = 60;
+    gf_send_ts(s_slow.f, SLOW_N, 0, 0, dt_ms * 8);
+    s_slow.last_frame_tick = xTaskGetTickCount();
+}
+
+/* 抬手结束当前段（why 仅用于日志）；flip=1 时下一段换方向 */
+static void slow_end(const char *why, bool flip)
+{
+    if (!s_slow.active) return;
+    int pct = s_slow.pct, dir = s_slow.dir;
+    gf_lift(s_slow.f, SLOW_N, 0);
+    s_slow.active = false;
+    s_slow.pct = 0;
+    s_slow_boot_idx = 0;
+    if (flip) s_slow_next_dir = -dir;
+    dbg("SLOW end (%s) pct=%d dir=%s next=%s", why, pct, dir > 0 ? "R" : "L",
+        s_slow_next_dir > 0 ? "R" : "L");
+}
+
+/* 处理一次"推进到 pct 并保持" / 释放 / 取消请求 */
+static void slow_handle_req(int req, int dir_req)
+{
+    if (req >= 1 && req <= 100) {
+        if (!s_slow.active) {
+            int dir = (dir_req == 1) ? +1 : (dir_req == 2) ? -1 : s_slow_next_dir;
+            slow_begin(dir);
+        }
+        slow_move_to(req);
+        dbg("SLOW hold pct=%d", s_slow.pct);
+    } else if (req == 101) {
+        if (s_slow.active) {
+            slow_end("release", s_slow.pct >= 50);
+        } else {
+            dbg("SLOW release ignored (not active)");
+        }
+    } else if (req == 102) {
+        if (s_slow.active) {
+            slow_end("abort", false);
+        } else {
+            dbg("SLOW abort ignored (not active)");
+        }
+    }
+}
+
+/* BOOT 按键一步：按 SLOW_BOOT_STEPS 表推进；最后一步到 100% 后短暂保持再松开 */
+static void slow_boot_step(void)
+{
+    const int n_steps = (int)(sizeof(SLOW_BOOT_STEPS) / sizeof(SLOW_BOOT_STEPS[0]));
+    if (!s_slow.active) s_slow_boot_idx = 0;
+    if (s_slow_boot_idx >= n_steps) s_slow_boot_idx = 0;
+    int target = SLOW_BOOT_STEPS[s_slow_boot_idx];
+    bool last = (s_slow_boot_idx == n_steps - 1);
+    s_slow_boot_idx++;
+    dbg("SLOW boot step %d/%d -> %d%%", s_slow_boot_idx, n_steps, target);
+    slow_handle_req(target, 0);
+    if (last) {
+        for (int i = 0; i < 12; i++) gf_send_ts(s_slow.f, SLOW_N, 10, 0, 80); // 100% 保持 ~120ms
+        slow_end("complete", true);
+    }
+}
+
 /* 按编号执行 6 个演示手势(0..5)，BOOT 键和主机命令(Feature 0xE1 mode=3)共用 */
 static void run_gesture_action(const char *prefix, int which)
 {
@@ -830,6 +1008,10 @@ static void probe_task(void *arg)
             timeout_logged = false;
             hb_logged = false;
             prev_level = 1;
+            s_slow.active = false;
+            s_slow.pct = 0;
+            s_slow_boot_idx = 0;
+            s_slow_next_dir = -1;
             delay_ms(50);
             continue;
         }
@@ -843,7 +1025,7 @@ static void probe_task(void *arg)
         /* 空闲心跳：只在 MT 还没启用时发(叫醒驱动完成握手)；MT 启用后停掉，
          * 避免持续 GONE 帧干扰驱动状态机(bt2usb 空闲时也是静默)。 */
         TickType_t now = xTaskGetTickCount();
-        if (!s_mt_enabled && (now - s_last_tx) >= pdMS_TO_TICKS(20)) {
+        if (!s_mt_enabled && !s_slow.active && (now - s_last_tx) >= pdMS_TO_TICKS(20)) {
             if (!hb_logged) { hb_logged = true; dbg("HEARTBEAT start (idle GONE frames)"); }
             send_tpl(TPL_GONE);
         }
@@ -853,43 +1035,54 @@ static void probe_task(void *arg)
                 TickType_t en_at = s_mt_enabled_at;
                 if ((xTaskGetTickCount() - en_at) > pdMS_TO_TICKS(2500)) {
                     auto_done = true;
-                    dbg("AUTO-V3 sequence start");
-                    gesture_pinch("P1-pinch-out", 1200, 4000, 80, 8);          // 双指张开(放大)
-                    delay_ms(1500);
-                    gesture_pinch("P2-pinch-in", 4000, 1200, 80, 8);           // 双指捏合(缩小)
-                    delay_ms(1500);
-                    gesture_slide_n("S3-horiz-half", 3, 0, -400, 600, 40, 8, 1);   // 三指横滑半途折返
-                    delay_ms(1500);
-                    gesture_slide_n("S4v-vert-half", 4, 1, -1200, 300, 50, 8, 1);  // 四指纵滑(调度中心方向)半途折返
-                    delay_ms(1500);
-                    dbg("AUTO-V3 sequence done");
+                    dbg("SLOW-SWIPE firmware ready: BOOT=step 10/15/25/35/40/45/50/55/60/70/80/90/100%, host 'mt2_cmd.py slow N'");
                 }
             } else if (!timeout_logged && (xTaskGetTickCount() - mounted_at) > pdMS_TO_TICKS(20000)) {
                 timeout_logged = true;
-                dbg("AUTO timeout 20s: MT never enabled (sequence will run once MT on)");
+                dbg("AUTO timeout 20s: MT never enabled (slow swipe needs MT on)");
             }
+        }
+
+        /* 慢速三指：保持接触期间每轮补一帧静止保持帧（~100Hz，时间戳按真实间隔走） */
+        if (s_slow.active && !s_slow_req) {
+            slow_hold_tick();
         }
 
         int level = gpio_get_level(APP_BUTTON);
         if (prev_level == 1 && level == 0) {
             boot_count++;
-            dbg("BOOT #%d mt=%d", boot_count, s_mt_enabled);
-            {
-                int which = (boot_count - 1) % 6;
-                run_gesture_action("boot", which);
+            dbg("BOOT #%d mt=%d slow=%d", boot_count, s_mt_enabled, (int)s_slow.active);
+            if (s_mt_enabled) {
+                slow_boot_step();
+            } else {
+                dbg("BOOT ignored: MT not enabled yet");
             }
         }
-        /* 主机命令触发(Feature 0xE1 mode=3, 第二字节 1..6) */
+        /* 主机命令：慢速三指分段(Feature 0xE1 mode=4) */
+        {
+            int sreq = s_slow_req;
+            if (sreq) {
+                int dir_req = s_slow_dir_req;
+                s_slow_req = 0;
+                slow_handle_req(sreq, dir_req);
+            }
+        }
+        /* 主机命令触发手势(Feature 0xE1 mode=3, 第二字节 1..6) */
         {
             int req = s_req_action;
             if (req) {
                 s_req_action = 0;
                 if (req >= 1 && req <= 6) {
+                    if (s_slow.active) slow_end("pre-gesture-abort", false);
                     dbg("REQ gesture #%d start mt=%d", req, s_mt_enabled);
                     run_gesture_action("req", req - 1);
                     dbg("REQ gesture #%d done", req);
                 }
             }
+        }
+        /* 慢速三指空闲超时：20s 无推进则原地抬手（系统按当前进度决定回弹/完成） */
+        if (s_slow.active && (xTaskGetTickCount() - s_slow.last_cmd_tick) > pdMS_TO_TICKS(SLOW_IDLE_TIMEOUT_MS)) {
+            slow_end("idle-timeout", s_slow.pct >= 50);
         }
         prev_level = level;
         delay_ms(10);
